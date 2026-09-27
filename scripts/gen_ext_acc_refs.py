@@ -1,6 +1,6 @@
 """Generate C# references for the non-full-combo (lazer) performance parity test.
 
-The committed SS gate (tests/data/ext_refs.rs) covers full-combo / 0-miss plays,
+The committed SS gate (tests/data/ext_refs_osu.rs) covers full-combo / 0-miss plays,
 where `effective_miss_count`, `combo_based_estimated_miss_count`, the aim/speed
 miss penalties, slider breaks, the accuracy pp-component and the flashlight
 combo scaling are all 0/None. This generator adds one non-full-combo case per
@@ -26,7 +26,7 @@ C# CLI flags (large-tick-misses / slider-tail-misses are the *missed* counts):
     --slider-tail-misses (sl - se) --combo combo -j
 
 Usage:
-    python gen_ext_acc_refs.py <manifest.txt> <out.rs>
+    python gen_ext_acc_refs.py <manifest_osu.txt> <out.rs>
 """
 import json
 import subprocess

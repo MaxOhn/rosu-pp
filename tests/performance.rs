@@ -12,8 +12,8 @@ use self::common::*;
 
 mod common;
 
-include!("data/ext_refs.rs");
-include!("data/ext_acc_refs.rs");
+include!("data/ext_refs_osu.rs");
+include!("data/ext_acc_refs_osu.rs");
 include!("data/ext_refs_mania.rs");
 include!("data/ext_refs_catch.rs");
 include!("data/ext_refs_taiko.rs");
@@ -240,7 +240,7 @@ impl AssertEq for ManiaPerformanceAttributes {
 
 /// Bit-exact performance-attribute parity across 18 diverse osu!standard maps
 /// (lazer, full-combo SS, 0 misses, 100% acc) x 7 mod combos, against C# refs.
-/// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest.txt tests/data/ext_refs.rs`.
+/// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest_osu.txt tests/data/ext_refs_osu.rs`.
 #[test]
 fn ext_osu() {
     for ext in EXT_REFS {
@@ -275,7 +275,7 @@ fn ext_osu() {
 /// (`effective_miss_count`, `combo_based_estimated_miss_count`, the aim/speed
 /// miss penalties, `speed_deviation`, the accuracy pp-component and the
 /// flashlight combo scaling) all run and are compared bit-exactly.
-/// Regenerate refs: `python scripts/gen_ext_acc_refs.py scripts/manifest.txt tests/data/ext_acc_refs.rs`.
+/// Regenerate refs: `python scripts/gen_ext_acc_refs.py scripts/manifest_osu.txt tests/data/ext_acc_refs_osu.rs`.
 #[test]
 fn ext_acc_osu() {
     for ext in EXT_ACC_REFS {

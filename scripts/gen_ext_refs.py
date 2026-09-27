@@ -13,7 +13,7 @@ via `f64::from_str`). JSON `null` (e.g. `score_based_estimated_miss_count`)
 is emitted as Rust `None`.
 
 Usage:
-    python gen_ext_refs.py <mode> <manifest.txt> <out.rs>
+    python gen_ext_refs.py <mode> <manifest_<mode>.txt> <out.rs>
 
 `mode` is one of: osu, mania, catch.
 """

@@ -12,7 +12,7 @@ use self::common::*;
 
 mod common;
 
-include!("data/ext_refs.rs");
+include!("data/ext_refs_osu.rs");
 include!("data/ext_refs_mania.rs");
 include!("data/ext_refs_catch.rs");
 include!("data/ext_refs_taiko.rs");
@@ -473,7 +473,7 @@ impl AssertEq for ManiaDifficultyAttributes {
 
 /// Bit-exact difficulty-attribute parity across 18 diverse osu!standard maps
 /// (low OD<5, rate-change, spinner-heavy) x 7 mod combos, against C# refs.
-/// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest.txt tests/data/ext_refs.rs`.
+/// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest_osu.txt tests/data/ext_refs_osu.rs`.
 #[test]
 fn ext_osu() {
     for ext in EXT_REFS {
