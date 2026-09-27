@@ -13,10 +13,13 @@ use self::common::*;
 mod common;
 
 include!("data/ext_refs_osu.rs");
-include!("data/ext_acc_refs_osu.rs");
 include!("data/ext_refs_mania.rs");
 include!("data/ext_refs_catch.rs");
 include!("data/ext_refs_taiko.rs");
+include!("data/ext_acc_refs_osu.rs");
+include!("data/ext_acc_refs_mania.rs");
+include!("data/ext_acc_refs_catch.rs");
+include!("data/ext_acc_refs_taiko.rs");
 
 macro_rules! test_cases {
     ( $mode:ident: $path:ident {
@@ -305,6 +308,130 @@ fn ext_acc_osu() {
                     fname
                 ),
                 _ => panic!("{}/{}: rs={rv:?} cs={cv:?}", ext.path, fname),
+            }
+        }
+    }
+}
+
+/// Bit-exact performance-attribute parity for non-full-combo lazer mania plays
+/// (great/good/ok/meh/miss > 0, accuracy < 100%) across the same 32 maps x 7 mod
+/// combos as `ext_mania`. Each case pins the exact hit-result counts; both sides
+/// derive the accuracy from them, so the acc-dependent pp path runs and is
+/// compared bit-exactly.
+/// Regenerate refs: `python scripts/gen_ext_acc_refs.py mania scripts/manifest_mania.txt tests/data/ext_acc_refs_mania.rs`.
+#[test]
+fn ext_acc_mania() {
+    for ext in MANIA_EXT_ACC_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = ManiaPerformance::from(&map)
+            .lazer(true)
+            .mods(ext.mods)
+            .n320(ext.n320)
+            .n300(ext.n300)
+            .n200(ext.n200)
+            .n100(ext.n100)
+            .n50(ext.n50)
+            .misses(ext.misses)
+            .calculate()
+            .unwrap();
+        for (fname, val) in ext.performance {
+            let cv: Option<f64> = val.map(|s| s.parse().unwrap());
+            let rv = match *fname {
+                "pp" => Some(attrs.pp),
+                "difficulty" => Some(attrs.pp_difficulty),
+                _ => panic!("unknown performance field {fname}"),
+            };
+            match (rv, cv) {
+                (None, None) => {}
+                (Some(a), Some(b)) => assert_eq!(
+                    a.to_bits(),
+                    b.to_bits(),
+                    "{}{}: rs={a} cs={b}",
+                    ext.path,
+                    fname
+                ),
+                _ => panic!("{}{}: rs={rv:?} cs={cv:?}", ext.path, fname),
+            }
+        }
+    }
+}
+
+/// Bit-exact performance-attribute parity for non-full-combo catch plays
+/// (fruits/droplets/tiny droplets + misses > 0, combo < max combo, accuracy <
+/// 100%) across the same 31 maps x 7 mod combos as `ext_catch`. Each case pins
+/// the exact hit-result counts; both sides derive the accuracy from them.
+/// Regenerate refs: `python scripts/gen_ext_acc_refs.py catch scripts/manifest_catch.txt tests/data/ext_acc_refs_catch.rs`.
+#[test]
+fn ext_acc_catch() {
+    for ext in CATCH_EXT_ACC_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = CatchPerformance::from(&map)
+            .mods(ext.mods)
+            .fruits(ext.fruits)
+            .droplets(ext.droplets)
+            .tiny_droplets(ext.tiny_droplets)
+            .tiny_droplet_misses(ext.tiny_droplet_misses)
+            .misses(ext.misses)
+            .combo(ext.combo)
+            .calculate()
+            .unwrap();
+        for (fname, val) in ext.performance {
+            let cv: Option<f64> = val.map(|s| s.parse().unwrap());
+            let rv = match *fname {
+                "pp" => Some(attrs.pp),
+                _ => panic!("unknown performance field {fname}"),
+            };
+            match (rv, cv) {
+                (None, None) => {}
+                (Some(a), Some(b)) => assert_eq!(
+                    a.to_bits(),
+                    b.to_bits(),
+                    "{}{}: rs={a} cs={b}",
+                    ext.path,
+                    fname
+                ),
+                _ => panic!("{}{}: rs={rv:?} cs={cv:?}", ext.path, fname),
+            }
+        }
+    }
+}
+
+/// Bit-exact performance-attribute parity for non-full-combo taiko plays
+/// (great/ok/miss > 0, combo < max combo, accuracy < 100%) across the same 31
+/// maps x 7 mod combos as `ext_taiko`. Each case pins the exact hit-result
+/// counts; both sides derive the accuracy from them.
+/// Regenerate refs: `python scripts/gen_ext_acc_refs.py taiko scripts/manifest_taiko.txt tests/data/ext_acc_refs_taiko.rs`.
+#[test]
+fn ext_acc_taiko() {
+    for ext in TAIKO_EXT_ACC_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = TaikoPerformance::from(&map)
+            .mods(ext.mods)
+            .n300(ext.n300)
+            .n100(ext.n100)
+            .misses(ext.misses)
+            .combo(ext.combo)
+            .calculate()
+            .unwrap();
+        for (fname, val) in ext.performance {
+            let cv: Option<f64> = val.map(|s| s.parse().unwrap());
+            let rv: Option<f64> = match *fname {
+                "pp" => Some(attrs.pp),
+                "difficulty" => Some(attrs.pp_difficulty),
+                "accuracy" => Some(attrs.pp_acc),
+                "estimated_unstable_rate" => attrs.estimated_unstable_rate,
+                _ => panic!("unknown performance field {fname}"),
+            };
+            match (rv, cv) {
+                (None, None) => {}
+                (Some(a), Some(b)) => assert_eq!(
+                    a.to_bits(),
+                    b.to_bits(),
+                    "{}{}: rs={a} cs={b}",
+                    ext.path,
+                    fname
+                ),
+                _ => panic!("{}{}: rs={rv:?} cs={cv:?}", ext.path, fname),
             }
         }
     }
