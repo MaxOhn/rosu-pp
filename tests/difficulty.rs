@@ -15,6 +15,7 @@ mod common;
 include!("data/ext_refs.rs");
 include!("data/ext_refs_mania.rs");
 include!("data/ext_refs_catch.rs");
+include!("data/ext_refs_taiko.rs");
 
 macro_rules! test_cases {
     ( $mode:ident: $path:ident {
@@ -171,44 +172,44 @@ fn basic_taiko() {
     test_cases! {
         Taiko: TAIKO {
             NM => {
-                stamina: 2.0538739969959194,
-                rhythm: 0.20910773140367978,
-                color: 0.6533063635604147,
-                reading: 1.6783022238696096E-05,
+                stamina: 2.0922161217174127,
+                rhythm: 0.15668593055086977,
+                color: 0.6655024155624444,
+                reading: 1.70963310068196E-05,
                 great_hit_window: 34.5,
                 ok_hit_window: 79.5,
                 mono_stamina_factor: 2.585220903145618E-07,
-                mechanical_difficulty: 2.7071803605563343,
-                consistency_factor: 0.6315890845261888,
-                stars: 2.9163048749822527,
+                mechanical_difficulty: 2.757718537279857,
+                consistency_factor: 0.6314855249538754,
+                stars: 2.9144215641617333,
                 max_combo: 289,
                 is_convert: false,
             };
             HR => {
-                stamina: 1.7575509868953703,
-                rhythm: 0.1803685258404691,
-                color: 0.5590504800684293,
-                reading: 0.5006234843367281,
+                stamina: 1.7849266630109486,
+                rhythm: 0.134624894028623,
+                color: 0.5677582700493313,
+                reading: 0.5084212133728931,
                 great_hit_window: 28.5,
                 ok_hit_window: 67.5,
                 mono_stamina_factor: 2.585220903145618E-07,
-                mechanical_difficulty: 2.3166014669637995,
-                consistency_factor: 0.6323578625670226,
-                stars: 2.9975934771409967,
+                mechanical_difficulty: 2.3526849330602797,
+                consistency_factor: 0.6322607099238484,
+                stars: 2.9957310404617963,
                 max_combo: 289,
                 is_convert: false,
             };
             DT => {
-                stamina: 2.5520061698054346,
-                rhythm: 0.5994985831319557,
-                color: 0.7173945446143202,
-                reading: 0.18956996617034277,
+                stamina: 2.568005759306185,
+                rhythm: 0.570672991636439,
+                color: 0.7218921897845048,
+                reading: 0.19075845923759416,
                 great_hit_window: 23.0,
                 ok_hit_window: 53.0,
                 mono_stamina_factor: 2.465693827167051E-07,
-                mechanical_difficulty: 3.2694007144197546,
-                consistency_factor: 0.621885489483516,
-                stars: 4.058469263722054,
+                mechanical_difficulty: 3.2898979490906894,
+                consistency_factor: 0.6202990548778025,
+                stars: 4.051329399964723,
                 max_combo: 289,
                 is_convert: false,
             };
@@ -221,44 +222,44 @@ fn convert_taiko() {
     test_cases! {
         Taiko: OSU {
             NM => {
-                stamina: 2.207066240409116,
-                rhythm: 0.8365139147559882,
-                color: 0.8396618490452487,
-                reading: 1.0735173315689464,
+                stamina: 2.2228533914222286,
+                rhythm: 0.6028550725402863,
+                color: 0.8456679526084883,
+                reading: 1.0811962040551348,
                 great_hit_window: 22.5,
                 ok_hit_window: 56.5,
-                mono_stamina_factor: 0.0014311041774359666,
-                mechanical_difficulty: 3.0467280894543647,
-                consistency_factor: 0.6655548318078143,
-                stars: 4.9567593357792985,
+                mono_stamina_factor: 0.0014311041774359668,
+                mechanical_difficulty: 3.068521344030717,
+                consistency_factor: 0.6875624057993176,
+                stars: 4.752572620626138,
                 max_combo: 908,
                 is_convert: true,
             };
             HR => {
-                stamina: 2.2682938123290377,
-                rhythm: 0.8719256263669988,
-                color: 0.8629554209868424,
-                reading: 1.4197363916621928,
+                stamina: 2.3106156684479586,
+                rhythm: 0.640061492397074,
+                color: 0.8790564547089896,
+                reading: 1.4462258521404312,
                 great_hit_window: 19.5,
                 ok_hit_window: 49.5,
-                mono_stamina_factor: 0.0014311041774359666,
-                mechanical_difficulty: 3.13124923331588,
-                consistency_factor: 0.6679579465054277,
-                stars: 5.422911251345071,
+                mono_stamina_factor: 0.0014311041774359668,
+                mechanical_difficulty: 3.1896721231569485,
+                consistency_factor: 0.679047690894666,
+                stars: 5.275959467694453,
                 max_combo: 908,
                 is_convert: true,
             };
             DT => {
-                stamina: 3.210799549552373,
-                rhythm: 1.2585331678081546,
-                color: 1.0837796585509605,
-                reading: 1.7833409886818568,
+                stamina: 3.252902032191341,
+                rhythm: 0.9584853559461861,
+                color: 1.0979910141819806,
+                reading: 1.8067255325802154,
                 great_hit_window: 15.0,
                 ok_hit_window: 37.666666666666664,
                 mono_stamina_factor: 0.0014418086037955797,
-                mechanical_difficulty: 4.294579208103333,
-                consistency_factor: 0.6621583643602745,
-                stars: 7.336453364593345,
+                mechanical_difficulty: 4.350893046373321,
+                consistency_factor: 0.6748291725050156,
+                stars: 7.116103934899722,
                 max_combo: 908,
                 is_convert: true,
             };
@@ -540,6 +541,43 @@ fn ext_catch() {
             let rv = match fname {
                 "star_rating" => attrs.stars,
                 "max_combo" => attrs.max_combo() as f64,
+                _ => panic!("unknown difficulty field {fname}"),
+            };
+            let cv: f64 = fstr.parse().unwrap();
+            assert_eq!(
+                rv.to_bits(),
+                cv.to_bits(),
+                "{}/{}: rs={rv} cs={fstr}",
+                ext.path,
+                fname
+            );
+        }
+    }
+}
+
+/// Bit-exact difficulty-attribute parity (all skills + star rating + max combo)
+/// across 2 maps (1 native taiko, 1 osu!standard convert) x 7 mod combos,
+/// against C# refs. Regenerate refs:
+/// `python scripts/gen_ext_refs.py taiko scripts/manifest_taiko.txt tests/data/ext_refs_taiko.rs`.
+#[test]
+fn ext_taiko() {
+    for ext in TAIKO_EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = Difficulty::new()
+            .mods(ext.mods)
+            .calculate_for_mode::<Taiko>(&map)
+            .unwrap();
+        for &(fname, fstr) in ext.difficulty {
+            let rv = match fname {
+                "star_rating" => attrs.stars,
+                "max_combo" => attrs.max_combo as f64,
+                "rhythm_difficulty" => attrs.rhythm,
+                "reading_difficulty" => attrs.reading,
+                "colour_difficulty" => attrs.color,
+                "stamina_difficulty" => attrs.stamina,
+                "mechanical_difficulty" => attrs.mechanical_difficulty,
+                "mono_stamina_factor" => attrs.mono_stamina_factor,
+                "consistency_factor" => attrs.consistency_factor,
                 _ => panic!("unknown difficulty field {fname}"),
             };
             let cv: f64 = fstr.parse().unwrap();

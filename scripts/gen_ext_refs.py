@@ -41,6 +41,7 @@ MODES = {
     "osu": ("ExtRef", "EXT_REFS"),
     "mania": ("ManiaExtRef", "MANIA_EXT_REFS"),
     "catch": ("CatchExtRef", "CATCH_EXT_REFS"),
+    "taiko": ("TaikoExtRef", "TAIKO_EXT_REFS"),
 }
 
 

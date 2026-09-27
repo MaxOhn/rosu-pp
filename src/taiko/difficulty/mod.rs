@@ -19,10 +19,7 @@ use crate::{
         },
         object::TaikoObject,
     },
-    util::{
-        difficulty::{norm, reverse_lerp},
-        traits::IOrderedEnumerable,
-    },
+    util::{difficulty as diff_utils, traits::IOrderedEnumerable},
 };
 
 pub(crate) use self::skills::TaikoSkills;
@@ -39,7 +36,7 @@ mod utils;
 
 #[expect(clippy::unreadable_literal, reason = "staying in-sync with lazer")]
 const DIFFICULTY_MULTIPLIER: f64 = 0.084375;
-const RHYTHM_SKILL_MULTIPLIER: f64 = 0.75 * DIFFICULTY_MULTIPLIER;
+const RHYTHM_SKILL_MULTIPLIER: f64 = 0.770 * DIFFICULTY_MULTIPLIER;
 const READING_SKILL_MULTIPLIER: f64 = 0.100 * DIFFICULTY_MULTIPLIER;
 const COLOR_SKILL_MULTIPLIER: f64 = 0.375 * DIFFICULTY_MULTIPLIER;
 const STAMINA_SKILL_MULTIPLIER: f64 = 0.445 * DIFFICULTY_MULTIPLIER;
@@ -230,10 +227,10 @@ where
         // * Available finger count is increased by 150%, thus we adjust accordingly.
         *stamina_peak /= if is_convert || is_relax { 1.5 } else { 1.0 };
 
-        let peak = norm(
+        let peak = diff_utils::norm(
             2.0,
             [
-                norm(1.5, [*color_peak, *stamina_peak]),
+                diff_utils::norm(1.5, [*color_peak, *stamina_peak]),
                 *rhythm_peak,
                 *reading_peak,
             ],
@@ -340,7 +337,7 @@ impl DifficultyValues {
         let mono_stamina_rating =
             single_color_stamina.into_difficulty_value() * STAMINA_SKILL_MULTIPLIER;
         let mono_stamina_factor = if stamina_skill.abs() >= f64::EPSILON {
-            (mono_stamina_rating / stamina_skill).powf(5.0)
+            diff_utils::pow(mono_stamina_rating / stamina_skill, 5)
         } else {
             1.0
         };
@@ -352,7 +349,7 @@ impl DifficultyValues {
         let pattern_multiplier = f64::powf(stamina_skill * color_skill, 0.10);
 
         let strain_length_bonus =
-            1.0 + 0.15 * reverse_lerp(stamina_difficult_strains, 1000.0, 1555.0);
+            1.0 + 0.15 * diff_utils::reverse_lerp(stamina_difficult_strains, 1000.0, 1555.0);
 
         let (combined_rating, consistency_factor) = combined_difficulty_value(
             rhythm,

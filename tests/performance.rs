@@ -16,6 +16,7 @@ include!("data/ext_refs.rs");
 include!("data/ext_acc_refs.rs");
 include!("data/ext_refs_mania.rs");
 include!("data/ext_refs_catch.rs");
+include!("data/ext_refs_taiko.rs");
 
 macro_rules! test_cases {
     ( $mode:ident: $path:ident {
@@ -83,28 +84,28 @@ fn basic_taiko() {
     test_cases! {
         Taiko: TAIKO {
             NM => {
-                pp: 130.3342753050141,
-                pp_acc: 96.78235028730231,
-                pp_difficulty: 33.551925017711795,
-                estimated_unstable_rate: Some(146.32383579722838),
+                pp: 130.26636361095524,
+                pp_acc: 96.78147528038076,
+                pp_difficulty: 33.48488833057447,
+                estimated_unstable_rate: Some(146.3238357972284),
             };
             HD => {
-                pp: 138.26399007691603,
-                pp_acc: 104.04102655884999,
-                pp_difficulty: 34.22296351806603,
-                estimated_unstable_rate: Some(146.32383579722838),
+                pp: 138.19467202359527,
+                pp_acc: 104.04008592640932,
+                pp_difficulty: 34.15458609718596,
+                estimated_unstable_rate: Some(146.3238357972284),
             };
             HR => {
-                pp: 166.77434181278937,
-                pp_acc: 130.20134262470424,
-                pp_difficulty: 36.57299918808513,
-                estimated_unstable_rate: Some(120.87621218031911),
+                pp: 166.70246243922367,
+                pp_acc: 130.199707606265,
+                pp_difficulty: 36.50275483295865,
+                estimated_unstable_rate: Some(120.87621218031913),
             };
             DT => {
-                pp: 266.1232222806763,
-                pp_acc: 173.19552687459048,
-                pp_difficulty: 92.92769540608585,
-                estimated_unstable_rate: Some(97.54922386481893),
+                pp: 265.5965861527287,
+                pp_acc: 173.17170928637316,
+                pp_difficulty: 92.42487686635559,
+                estimated_unstable_rate: Some(97.54922386481894),
             };
         }
     };
@@ -116,28 +117,28 @@ fn convert_taiko() {
     test_cases! {
         Taiko: OSU {
             NM => {
-                pp: 388.8389762212271,
-                pp_acc: 220.27109512284244,
-                pp_difficulty: 168.56788109838465,
-                estimated_unstable_rate: Some(81.74165086164194),
+                pp: 372.4458760719575,
+                pp_acc: 219.22939331130095,
+                pp_difficulty: 153.2164827606566,
+                estimated_unstable_rate: Some(81.74165086164196),
             };
             HD => {
-                pp: 389.68181562671896,
-                pp_acc: 220.27109512284244,
-                pp_difficulty: 169.41072050387652,
-                estimated_unstable_rate: Some(81.74165086164194),
+                pp: 373.2119584857609,
+                pp_acc: 219.22939331130095,
+                pp_difficulty: 153.9825651744599,
+                estimated_unstable_rate: Some(81.74165086164196),
             };
             HR => {
-                pp: 466.289743228387,
-                pp_acc: 259.1975812188925,
-                pp_difficulty: 207.0921620094945,
-                estimated_unstable_rate: Some(70.8427640800897),
+                pp: 452.2496503558973,
+                pp_acc: 257.68276454682626,
+                pp_difficulty: 194.56688580907107,
+                estimated_unstable_rate: Some(70.84276408008971),
             };
             DT => {
-                pp: 805.083671145498,
-                pp_acc: 392.44103449845574,
-                pp_difficulty: 412.64263664704225,
-                estimated_unstable_rate: Some(54.494433907761305),
+                pp: 769.13039895928,
+                pp_acc: 383.9741667379375,
+                pp_difficulty: 385.1562322213426,
+                estimated_unstable_rate: Some(54.49443390776131),
             };
         }
     }
@@ -358,6 +359,41 @@ fn ext_catch() {
             let cv: Option<f64> = val.map(|s| s.parse().unwrap());
             let rv = match *fname {
                 "pp" => Some(attrs.pp),
+                _ => panic!("unknown performance field {fname}"),
+            };
+            match (rv, cv) {
+                (None, None) => {}
+                (Some(a), Some(b)) => assert_eq!(
+                    a.to_bits(),
+                    b.to_bits(),
+                    "{}/{}: rs={a} cs={b}",
+                    ext.path,
+                    fname
+                ),
+                _ => panic!("{}/{}: rs={rv:?} cs={cv:?}", ext.path, fname),
+            }
+        }
+    }
+}
+
+/// Bit-exact performance parity (pp, accuracy, difficulty, estimated unstable
+/// rate) across 2 maps (1 native taiko, 1 osu!standard convert) x 7 mod
+/// combos, against C# refs.
+#[test]
+fn ext_taiko() {
+    for ext in TAIKO_EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = TaikoPerformance::from(&map)
+            .mods(ext.mods)
+            .calculate()
+            .unwrap();
+        for (fname, val) in ext.performance {
+            let cv: Option<f64> = val.map(|s| s.parse().unwrap());
+            let rv: Option<f64> = match *fname {
+                "pp" => Some(attrs.pp),
+                "difficulty" => Some(attrs.pp_difficulty),
+                "accuracy" => Some(attrs.pp_acc),
+                "estimated_unstable_rate" => attrs.estimated_unstable_rate,
                 _ => panic!("unknown performance field {fname}"),
             };
             match (rv, cv) {
