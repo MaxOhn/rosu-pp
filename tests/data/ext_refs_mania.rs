@@ -206,4 +206,256 @@ pub const MANIA_EXT_REFS: &[ManiaExtRef] = &[
     ManiaExtRef { mods: 10, path: "resources/4275754.osu", difficulty: &[("max_combo", "1004.0"), ("star_rating", "2.1285901943877312")], performance: &[("difficulty", Some("37.4011542971727")), ("pp", Some("18.70057714858635"))] },
     // 4275754.osu HD_FL
     ManiaExtRef { mods: 1032, path: "resources/4275754.osu", difficulty: &[("max_combo", "1004.0"), ("star_rating", "2.1285901943877312")], performance: &[("difficulty", Some("37.4011542971727")), ("pp", Some("37.4011542971727"))] },
+    // 100.osu NM
+    ManiaExtRef { mods: 0, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("10.380156920023312"))] },
+    // 100.osu HR
+    ManiaExtRef { mods: 16, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("10.380156920023312"))] },
+    // 100.osu DT
+    ManiaExtRef { mods: 64, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.4847973383953135")], performance: &[("difficulty", Some("15.303283271453553")), ("pp", Some("15.303283271453553"))] },
+    // 100.osu HD
+    ManiaExtRef { mods: 8, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("10.380156920023312"))] },
+    // 100.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("10.380156920023312"))] },
+    // 100.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("5.190078460011656"))] },
+    // 100.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/100.osu", difficulty: &[("max_combo", "672.0"), ("star_rating", "1.2688909002219313")], performance: &[("difficulty", Some("10.380156920023312")), ("pp", Some("10.380156920023312"))] },
+    // 104.osu NM
+    ManiaExtRef { mods: 0, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("21.97194248937471"))] },
+    // 104.osu HR
+    ManiaExtRef { mods: 16, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("21.97194248937471"))] },
+    // 104.osu DT
+    ManiaExtRef { mods: 64, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "2.1044648050213284")], performance: &[("difficulty", Some("36.37025676579034")), ("pp", Some("36.37025676579034"))] },
+    // 104.osu HD
+    ManiaExtRef { mods: 8, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("21.97194248937471"))] },
+    // 104.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("21.97194248937471"))] },
+    // 104.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("10.985971244687356"))] },
+    // 104.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/104.osu", difficulty: &[("max_combo", "900.0"), ("star_rating", "1.7043109035760526")], performance: &[("difficulty", Some("21.97194248937471")), ("pp", Some("21.97194248937471"))] },
+    // 1016.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("7.962042528856859"))] },
+    // 1016.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("7.962042528856859"))] },
+    // 1016.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.3582994522871628")], performance: &[("difficulty", Some("12.402090632447177")), ("pp", Some("12.402090632447177"))] },
+    // 1016.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("7.962042528856859"))] },
+    // 1016.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("7.962042528856859"))] },
+    // 1016.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("3.9810212644284295"))] },
+    // 1016.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1016.osu", difficulty: &[("max_combo", "964.0"), ("star_rating", "1.1378432341002278")], performance: &[("difficulty", Some("7.962042528856859")), ("pp", Some("7.962042528856859"))] },
+    // 10816.osu NM
+    ManiaExtRef { mods: 0, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("15.45710011008218"))] },
+    // 10816.osu HR
+    ManiaExtRef { mods: 16, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("15.45710011008218"))] },
+    // 10816.osu DT
+    ManiaExtRef { mods: 64, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.7985809603050502")], performance: &[("difficulty", Some("24.46775537192249")), ("pp", Some("24.46775537192249"))] },
+    // 10816.osu HD
+    ManiaExtRef { mods: 8, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("15.45710011008218"))] },
+    // 10816.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("15.45710011008218"))] },
+    // 10816.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("7.72855005504109"))] },
+    // 10816.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/10816.osu", difficulty: &[("max_combo", "567.0"), ("star_rating", "1.4879622683449243")], performance: &[("difficulty", Some("15.45710011008218")), ("pp", Some("15.45710011008218"))] },
+    // 100133.osu NM
+    ManiaExtRef { mods: 0, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("60.23051457797567"))] },
+    // 100133.osu HR
+    ManiaExtRef { mods: 16, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("60.23051457797567"))] },
+    // 100133.osu DT
+    ManiaExtRef { mods: 64, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "3.3450000093142984")], performance: &[("difficulty", Some("110.46601634322789")), ("pp", Some("110.46601634322789"))] },
+    // 100133.osu HD
+    ManiaExtRef { mods: 8, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("60.23051457797567"))] },
+    // 100133.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("60.23051457797567"))] },
+    // 100133.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("30.115257288987834"))] },
+    // 100133.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/100133.osu", difficulty: &[("max_combo", "1431.0"), ("star_rating", "2.57514707773278")], performance: &[("difficulty", Some("60.23051457797567")), ("pp", Some("60.23051457797567"))] },
+    // 111439.osu NM
+    ManiaExtRef { mods: 0, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("74.40320738045182"))] },
+    // 111439.osu HR
+    ManiaExtRef { mods: 16, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("74.40320738045182"))] },
+    // 111439.osu DT
+    ManiaExtRef { mods: 64, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "3.70730149236996")], performance: &[("difficulty", Some("143.53180822728703")), ("pp", Some("143.53180822728703"))] },
+    // 111439.osu HD
+    ManiaExtRef { mods: 8, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("74.40320738045182"))] },
+    // 111439.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("74.40320738045182"))] },
+    // 111439.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("37.20160369022591"))] },
+    // 111439.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/111439.osu", difficulty: &[("max_combo", "2102.0"), ("star_rating", "2.788840708567651")], performance: &[("difficulty", Some("74.40320738045182")), ("pp", Some("74.40320738045182"))] },
+    // 1000168.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("72.5026815140832"))] },
+    // 1000168.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("72.5026815140832"))] },
+    // 1000168.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "3.5895333900245863")], performance: &[("difficulty", Some("133.28511092169117")), ("pp", Some("133.28511092169117"))] },
+    // 1000168.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("72.5026815140832"))] },
+    // 1000168.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("72.5026815140832"))] },
+    // 1000168.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("36.2513407570416"))] },
+    // 1000168.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1000168.osu", difficulty: &[("max_combo", "2452.0"), ("star_rating", "2.7579855483437963")], performance: &[("difficulty", Some("72.5026815140832")), ("pp", Some("72.5026815140832"))] },
+    // 1000747.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("70.558864540833"))] },
+    // 1000747.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("70.558864540833"))] },
+    // 1000747.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "3.60789389246819")], performance: &[("difficulty", Some("134.85539634640156")), ("pp", Some("134.85539634640156"))] },
+    // 1000747.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("70.558864540833"))] },
+    // 1000747.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("70.558864540833"))] },
+    // 1000747.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("35.2794322704165"))] },
+    // 1000747.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1000747.osu", difficulty: &[("max_combo", "4452.0"), ("star_rating", "2.725967706346899")], performance: &[("difficulty", Some("70.558864540833")), ("pp", Some("70.558864540833"))] },
+    // 1001410.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("7.134942791756472"))] },
+    // 1001410.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("7.134942791756472"))] },
+    // 1001410.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.311000628428836")], performance: &[("difficulty", Some("11.493118609382392")), ("pp", Some("11.493118609382392"))] },
+    // 1001410.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("7.134942791756472"))] },
+    // 1001410.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("7.134942791756472"))] },
+    // 1001410.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("3.567471395878236"))] },
+    // 1001410.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1001410.osu", difficulty: &[("max_combo", "1603.0"), ("star_rating", "1.0848027972411411")], performance: &[("difficulty", Some("7.134942791756472")), ("pp", Some("7.134942791756472"))] },
+    // 1005957.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("36.940055857745826"))] },
+    // 1005957.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("36.940055857745826"))] },
+    // 1005957.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.696085506898085")], performance: &[("difficulty", Some("68.77066733128326")), ("pp", Some("68.77066733128326"))] },
+    // 1005957.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("36.940055857745826"))] },
+    // 1005957.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("36.940055857745826"))] },
+    // 1005957.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("18.470027928872913"))] },
+    // 1005957.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1005957.osu", difficulty: &[("max_combo", "8083.0"), ("star_rating", "2.06950204810542")], performance: &[("difficulty", Some("36.940055857745826")), ("pp", Some("36.940055857745826"))] },
+    // 1041682.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("216.94815873914786"))] },
+    // 1041682.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("216.94815873914786"))] },
+    // 1041682.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "5.780884641956691")], performance: &[("difficulty", Some("386.8246694547455")), ("pp", Some("386.8246694547455"))] },
+    // 1041682.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("216.94815873914786"))] },
+    // 1041682.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("216.94815873914786"))] },
+    // 1041682.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("108.47407936957393"))] },
+    // 1041682.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1041682.osu", difficulty: &[("max_combo", "1564.0"), ("star_rating", "4.4792614525389425")], performance: &[("difficulty", Some("216.94815873914786")), ("pp", Some("216.94815873914786"))] },
+    // 1044694.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("93.83770107663142"))] },
+    // 1044694.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("93.83770107663142"))] },
+    // 1044694.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "4.030599948416048")], performance: &[("difficulty", Some("173.80417077901706")), ("pp", Some("173.80417077901706"))] },
+    // 1044694.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("93.83770107663142"))] },
+    // 1044694.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("93.83770107663142"))] },
+    // 1044694.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("46.91885053831571"))] },
+    // 1044694.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1044694.osu", difficulty: &[("max_combo", "3243.0"), ("star_rating", "3.0824111210441942")], performance: &[("difficulty", Some("93.83770107663142")), ("pp", Some("93.83770107663142"))] },
+    // 1068383.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("41.46986791906124"))] },
+    // 1068383.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("41.46986791906124"))] },
+    // 1068383.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.91178598073975")], performance: &[("difficulty", Some("76.43147353062365")), ("pp", Some("76.43147353062365"))] },
+    // 1068383.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("41.46986791906124"))] },
+    // 1068383.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("41.46986791906124"))] },
+    // 1068383.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("20.73493395953062"))] },
+    // 1068383.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1068383.osu", difficulty: &[("max_combo", "348.0"), ("star_rating", "2.241655763021058")], performance: &[("difficulty", Some("41.46986791906124")), ("pp", Some("41.46986791906124"))] },
+    // 1138626.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("3.692460579178094"))] },
+    // 1138626.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("3.692460579178094"))] },
+    // 1138626.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.9404764454719656")], performance: &[("difficulty", Some("4.935805248898163")), ("pp", Some("4.935805248898163"))] },
+    // 1138626.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("3.692460579178094"))] },
+    // 1138626.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("3.692460579178094"))] },
+    // 1138626.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("1.846230289589047"))] },
+    // 1138626.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1138626.osu", difficulty: &[("max_combo", "2736.0"), ("star_rating", "0.8427827221550965")], performance: &[("difficulty", Some("3.692460579178094")), ("pp", Some("3.692460579178094"))] },
+    // 1231400.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("114.10662908434645"))] },
+    // 1231400.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("114.10662908434645"))] },
+    // 1231400.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "4.389993915431874")], performance: &[("difficulty", Some("208.86668316321948")), ("pp", Some("208.86668316321948"))] },
+    // 1231400.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("114.10662908434645"))] },
+    // 1231400.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("114.10662908434645"))] },
+    // 1231400.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("57.053314542173226"))] },
+    // 1231400.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1231400.osu", difficulty: &[("max_combo", "1481.0"), ("star_rating", "3.3712212401188912")], performance: &[("difficulty", Some("114.10662908434645")), ("pp", Some("114.10662908434645"))] },
+    // 1314568.osu NM
+    ManiaExtRef { mods: 0, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("65.82589542586442"))] },
+    // 1314568.osu HR
+    ManiaExtRef { mods: 16, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("65.82589542586442"))] },
+    // 1314568.osu DT
+    ManiaExtRef { mods: 64, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "3.563635443581566")], performance: &[("difficulty", Some("126.0423554169569")), ("pp", Some("126.0423554169569"))] },
+    // 1314568.osu HD
+    ManiaExtRef { mods: 8, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("65.82589542586442"))] },
+    // 1314568.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("65.82589542586442"))] },
+    // 1314568.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("32.91294771293221"))] },
+    // 1314568.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/1314568.osu", difficulty: &[("max_combo", "1320.0"), ("star_rating", "2.6908609340218885")], performance: &[("difficulty", Some("65.82589542586442")), ("pp", Some("65.82589542586442"))] },
+    // 2779605.osu NM
+    ManiaExtRef { mods: 0, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("28.69073767077615"))] },
+    // 2779605.osu HR
+    ManiaExtRef { mods: 16, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("28.69073767077615"))] },
+    // 2779605.osu DT
+    ManiaExtRef { mods: 64, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "2.437413362795047")], performance: &[("difficulty", Some("51.56095950170753")), ("pp", Some("51.56095950170753"))] },
+    // 2779605.osu HD
+    ManiaExtRef { mods: 8, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("28.69073767077615"))] },
+    // 2779605.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("28.69073767077615"))] },
+    // 2779605.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("14.345368835388076"))] },
+    // 2779605.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/2779605.osu", difficulty: &[("max_combo", "867.0"), ("star_rating", "1.9023740009399674")], performance: &[("difficulty", Some("28.69073767077615")), ("pp", Some("28.69073767077615"))] },
+    // 2785319.osu NM
+    ManiaExtRef { mods: 0, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("101.39189449271568"))] },
+    // 2785319.osu HR
+    ManiaExtRef { mods: 16, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("101.39189449271568"))] },
+    // 2785319.osu DT
+    ManiaExtRef { mods: 64, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "4.2934063021960185")], performance: &[("difficulty", Some("198.46891237015896")), ("pp", Some("198.46891237015896"))] },
+    // 2785319.osu HD
+    ManiaExtRef { mods: 8, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("101.39189449271568"))] },
+    // 2785319.osu FL
+    ManiaExtRef { mods: 1024, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("101.39189449271568"))] },
+    // 2785319.osu HD_EZ
+    ManiaExtRef { mods: 10, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("50.69594724635784"))] },
+    // 2785319.osu HD_FL
+    ManiaExtRef { mods: 1032, path: "resources/2785319.osu", difficulty: &[("max_combo", "1381.0"), ("star_rating", "3.2033142085672255")], performance: &[("difficulty", Some("101.39189449271568")), ("pp", Some("101.39189449271568"))] },
 ];
