@@ -1,7 +1,8 @@
 # Taiko maps for the ext_taiko bit-exact gate.
-# Reuses the same 18 osu!standard maps as scripts/manifest.txt, exercised here as
-# taiko converts (is_convert = true), plus 1028484, the only native osu!taiko map
-# in resources/ (is_convert = false).
+# Reuses the same 18 osu!standard maps as scripts/manifest_osu.txt, exercised here
+# as taiko converts (is_convert = true), plus 13 native osu!taiko maps
+# (is_convert = false): 1028484 plus a diverse spread of lengths, rates (RC and
+# constant), approach rates, and densities.
 resources/100.osu
 resources/104.osu
 resources/1016.osu
@@ -21,3 +22,15 @@ resources/1314568.osu
 resources/2779605.osu
 resources/2785319.osu
 resources/1028484.osu
+resources/2478361.osu
+resources/5011546.osu
+resources/2609531.osu
+resources/5160560.osu
+resources/1959522.osu
+resources/439066.osu
+resources/89910.osu
+resources/73057.osu
+resources/2462306.osu
+resources/288471.osu
+resources/47587.osu
+resources/2836832.osu
