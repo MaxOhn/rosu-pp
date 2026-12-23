@@ -16,7 +16,6 @@ sync = []
 tracing = ["rosu-map/tracing"]
 
 [dependencies]
-divan = "0.1.21"
 rosu-map = { version = "0.2.1" }
 rosu-mods = { version = "0.4.0" }
 
