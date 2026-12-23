@@ -248,23 +248,23 @@ impl GameMods {
     pub(crate) fn attraction_strength(&self) -> Option<f64> {
         let Self::Lazer(mods) = self else { return None };
 
-        mods.iter()
-            .find_map(|m| match m {
-                GameMod::MagnetisedOsu(mg) => Some(mg.attraction_strength),
-                _ => None,
-            })
-            .flatten()
+        // Magnetised is always applied when present; osu! defaults the
+        // attraction strength to 0.5 when the setting was not changed.
+        mods.iter().find_map(|m| match m {
+            GameMod::MagnetisedOsu(mg) => Some(mg.attraction_strength.unwrap_or(0.5)),
+            _ => None,
+        })
     }
 
     pub(crate) fn deflate_start_scale(&self) -> Option<f64> {
         let Self::Lazer(mods) = self else { return None };
 
-        mods.iter()
-            .find_map(|m| match m {
-                GameMod::DeflateOsu(df) => Some(df.start_scale),
-                _ => None,
-            })
-            .flatten()
+        // Deflate is always applied when present; osu! defaults the start
+        // scale to 2 when the setting was not changed.
+        mods.iter().find_map(|m| match m {
+            GameMod::DeflateOsu(df) => Some(df.start_scale.unwrap_or(2.0)),
+            _ => None,
+        })
     }
 
     pub(crate) fn hd_only_fade_approach_circles(&self) -> Option<bool> {
