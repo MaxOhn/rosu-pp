@@ -33,10 +33,9 @@ impl ManiaDifficultyObject {
         let column_idx = per_column_objects[column].len();
         let mut prev_hit_objects = vec![None; total_columns].into_boxed_slice();
 
-        let column_strain_time = start_time
-            - Self::prev_in_column(0, column_idx, column, per_column_objects)
-                .and_then(Weak::upgrade)
-                .map_or(start_time, |h| h.get().start_time);
+        let column_strain_time = Self::prev_in_column(0, column_idx, column, per_column_objects)
+            .and_then(Weak::upgrade)
+            .map_or(start_time, |h| start_time - h.get().start_time);
 
         if idx > 0 {
             let prev_note = &objects[idx - 1];

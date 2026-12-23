@@ -111,5 +111,10 @@ impl Strain {
 }
 
 fn apply_decay(value: f64, delta_time: f64, decay_base: f64) -> f64 {
+    // LLVM folds `powf(0.125, x)` into `exp2(x * -3.0)` (0.125 == 2^-3), which
+    // double-rounds and diverges from C# `Math.Pow` by 1 ulp for some inputs.
+    // `black_box` keeps the base opaque so the fold cannot happen.
+    let decay_base = std::hint::black_box(decay_base);
+
     value * f64::powf(decay_base, delta_time / 1000.0)
 }
