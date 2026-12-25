@@ -69,7 +69,9 @@ pub fn convert_objects(
             .for_each(OsuObject::reflect_both_axes),
     }
 
-    let stack_threshold = time_preempt * f64::from(map.stack_leniency);
+    // * Truncation of TimePreempt to int, as well as keeping the result as float, are both done
+    // * for the purposes of stable compatibility.
+    let stack_threshold = f64::from(time_preempt as i32 as f32 * map.stack_leniency);
 
     if map.version >= 6 {
         stacking(&mut osu_objects, stack_threshold);
@@ -125,7 +127,11 @@ fn stacking(hit_objects: &mut [OsuObject], stack_threshold: f64) {
                     continue;
                 }
 
-                if hit_objects[obj_i_idx].start_time - hit_objects[n].end_time() > stack_threshold {
+                // * truncation to integer is required to match stable
+                let time_diff =
+                    hit_objects[obj_i_idx].start_time as i32 - hit_objects[n].end_time() as i32;
+
+                if f64::from(time_diff) > stack_threshold {
                     break; // * We are no longer within stacking range of the previous object.
                 }
 

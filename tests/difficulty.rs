@@ -165,6 +165,32 @@ fn basic_osu() {
     } }
 }
 
+/// Objects at the same position are exactly `TimePreempt * StackLeniency` apart,
+/// i.e. they are just about stacked.
+#[test]
+fn stack_threshold_osu() {
+    let map: Beatmap = "osu file format v14
+
+[Difficulty]
+CircleSize:4
+OverallDifficulty:8
+ApproachRate:9
+
+[HitObjects]
+100,200,1000,1,0
+300,100,1210,1,0
+100,100,1420,1,0
+300,100,1630,1,0
+100,100,1840,1,0
+300,100,2050,1,0"
+        .parse()
+        .unwrap();
+
+    let attrs = Difficulty::new().calculate_for_mode::<Osu>(&map).unwrap();
+
+    assert_eq_float(attrs.stars, 0.9125994641842434);
+}
+
 #[test]
 fn basic_taiko() {
     #[cfg(target_os = "windows")]
