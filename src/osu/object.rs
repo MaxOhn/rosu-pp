@@ -50,8 +50,14 @@ impl OsuObject {
             }
         };
 
+        let pos = if matches!(kind, OsuObjectKind::Spinner(_)) {
+            Pos::new(PLAYFIELD_BASE_SIZE.x / 2.0, PLAYFIELD_BASE_SIZE.y / 2.0)
+        } else {
+            h.pos
+        };
+
         Self {
-            pos: h.pos,
+            pos,
             start_time: h.start_time,
             stack_height: 0,
             stack_offset: Pos::default(),

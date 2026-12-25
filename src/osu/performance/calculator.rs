@@ -111,14 +111,16 @@ impl OsuPerformanceCalculator<'_> {
             // * https://www.desmos.com/calculator/vspzsop6td
             // * we use OD13.3 as maximum since it's the value at which great hitwidow becomes 0
             // * this is well beyond currently maximum achievable OD which is 12.17 (DTx2 + DA with OD11)
-            let (n100_mult, n50_mult) = if od > 0.0 {
-                (
-                    0.75 * f64::max(0.0, 1.0 - od / 13.33),
-                    f64::max(0.0, 1.0 - diff_utils::pow(od / 13.33, 5)),
-                )
-            } else {
-                (1.0, 1.0)
-            };
+            let n100_mult = 0.75 * f64::max(0.0, if od > 0.0 { 1.0 - od / 13.33 } else { 1.0 });
+
+            let n50_mult = f64::max(
+                0.0,
+                if od > 0.0 {
+                    1.0 - diff_utils::pow(od / 13.33, 5)
+                } else {
+                    1.0
+                },
+            );
 
             // * As we're adding Oks and Mehs to an approximated number of combo breaks the result can be
             // * higher than total hits in specific scenarios (which breaks some calculations) so we need to clamp it.
