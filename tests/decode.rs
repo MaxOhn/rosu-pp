@@ -1,4 +1,7 @@
-use rosu_pp::{Beatmap, GameMods, model::mode::GameMode};
+use rosu_pp::{
+    Beatmap, GameMods,
+    model::{hit_object::HitObjectKind, mode::GameMode},
+};
 
 use crate::common::assert_eq_float;
 
@@ -86,6 +89,32 @@ fn mania() {
     assert_eq!(map.effect_points.len(), 0);
     assert_eq_float(map.stack_leniency, 0.7);
     assert_eq!(map.breaks.len(), 0);
+}
+
+#[test]
+fn hold_note_without_sample_info() {
+    let map: Beatmap = "osu file format v14
+
+[General]
+Mode: 3
+
+[HitObjects]
+64,192,200,128,0,400:0:0:0:0:
+192,192,300,128,0,600,0:0:0:0:
+320,192,400,128,0,1000"
+        .parse()
+        .unwrap();
+
+    let durations: Vec<_> = map
+        .hit_objects
+        .iter()
+        .filter_map(|h| match &h.kind {
+            HitObjectKind::Hold(hold) => Some(hold.duration),
+            _ => None,
+        })
+        .collect();
+
+    assert_eq!(durations, [200.0, 300.0, 600.0]);
 }
 
 #[test]

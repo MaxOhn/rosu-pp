@@ -708,9 +708,9 @@ impl DecodeBeatmap for Beatmap {
             HitObjectKind::Spinner(Spinner { duration })
         } else if hit_object_type.has_flag(HitObjectType::HOLD) {
             let end_time = if let Some(s) = split.next().filter(|s| !s.is_empty()) {
-                let (end_time, bank_info) = s
-                    .split_once(':')
-                    .ok_or(ParseBeatmapError::InvalidHitObjectLine)?;
+                // The sample info is optional, e.g. some converters separate
+                // it from the end time with a comma instead of a colon.
+                let (end_time, bank_info) = s.split_once(':').unwrap_or((s, ""));
 
                 parse_custom_sound(Some(bank_info))?;
 
