@@ -86,6 +86,29 @@ impl BeatmapAttributes {
         }
     }
 
+    /// C# `OsuHitObject.TimePreempt`: the approach time in milliseconds
+    /// derived from AR, truncated towards zero. The clock rate is *not*
+    /// involved; `OsuDifficultyHitObject.Preempt` divides by it later.
+    pub(crate) fn time_preempt(&self) -> f64 {
+        let (ar, apply_clock_rate) = match self.difficulty.ar {
+            BeatmapAttribute::Fixed(fixed) => (f64::from(fixed), true),
+            BeatmapAttribute::None => (f64::from(BeatmapAttribute::DEFAULT), false),
+            BeatmapAttribute::Value(value) | BeatmapAttribute::Given(value) => {
+                (f64::from(value), false)
+            }
+        };
+
+        let range = hit_windows::AR.difficulty_range(ar);
+
+        let range = if apply_clock_rate {
+            range * self.clock_rate
+        } else {
+            range
+        };
+
+        f64::from(range.trunc() as f32)
+    }
+
     /// The overall difficulty.
     pub fn od(&self) -> f32 {
         match self.difficulty.od {

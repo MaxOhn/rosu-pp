@@ -106,7 +106,6 @@ pub struct OsuDifficultySetup {
 
 impl OsuDifficultySetup {
     pub fn new(difficulty: &Difficulty, map: &Beatmap) -> Self {
-        let clock_rate = difficulty.get_clock_rate();
         let map_attrs = map.attributes().difficulty(difficulty).build();
         let hit_windows = map_attrs.hit_windows();
         let scaling_factor = ScalingFactor::new(map_attrs.cs());
@@ -120,7 +119,7 @@ impl OsuDifficultySetup {
             ..Default::default()
         };
 
-        let time_preempt = f64::from((hit_windows.ar.unwrap_or(0.0) * clock_rate).trunc() as f32);
+        let time_preempt = map_attrs.time_preempt();
 
         Self {
             scaling_factor,
