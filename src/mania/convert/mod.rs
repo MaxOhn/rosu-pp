@@ -21,7 +21,7 @@ use crate::{
 };
 
 use self::{
-    pattern::Pattern,
+    pattern::{Pattern, column_to_pos},
     pattern_generator::{
         end_time_object::EndTimeObjectPatternGenerator, hit_object::HitObjectPatternGenerator,
         path_object::PathObjectPatternGenerator,
@@ -341,12 +341,11 @@ fn apply_random_to_beatmap(map: &mut Beatmap, seed: i32) {
     let mut shuffled_columns: Vec<_> = (0..available_columns).collect();
 
     shuffled_columns.sort_by_cached_key(|_| rng.next());
-    let divisor = 512.0 / total_columns;
 
     for h in map.hit_objects.iter_mut() {
         let old_column = ManiaObject::column(h.pos.x, total_columns);
         let new_column = shuffled_columns[old_column];
-        h.pos.x = f32::ceil(f32::from(new_column) * divisor);
+        h.pos.x = column_to_pos(new_column, total_columns as i32);
     }
 }
 
