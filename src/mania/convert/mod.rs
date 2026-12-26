@@ -66,7 +66,13 @@ pub fn convert(map: &mut Beatmap, mods: &GameMods) {
 
     let mut random = OsuRandom::new(seed);
 
-    map.cs = target_columns(map, mods);
+    let columns = target_columns(map, mods);
+
+    map.cs = if mods.mania_dual_stages() {
+        columns * 2.0
+    } else {
+        columns
+    };
 
     let mut prev_note_times = LimitedQueue::<f64, MAX_NOTES_FOR_DENSITY>::new();
     let mut density = f64::from(i32::MAX);
