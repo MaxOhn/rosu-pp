@@ -254,7 +254,9 @@ impl GameMods {
         // Magnetised is always applied when present; osu! defaults the
         // attraction strength to 0.5 when the setting was not changed.
         mods.iter().find_map(|m| match m {
-            GameMod::MagnetisedOsu(mg) => Some(mg.attraction_strength.unwrap_or(0.5) as f32 as f64),
+            GameMod::MagnetisedOsu(mg) => {
+                Some(f64::from(mg.attraction_strength.unwrap_or(0.5) as f32))
+            }
             _ => None,
         })
     }

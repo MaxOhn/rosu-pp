@@ -1,3 +1,8 @@
+#![expect(
+    clippy::excessive_precision,
+    reason = "values are copy-pasted from osu-tools"
+)]
+
 use std::panic::{self, UnwindSafe};
 
 use rosu_pp::{
