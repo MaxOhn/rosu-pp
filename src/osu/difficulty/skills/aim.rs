@@ -200,7 +200,6 @@ impl Aim {
     pub fn cloned_difficulty_value(&self) -> f64 {
         let peaks = Self::get_current_strain_peaks(
             self.skill_strain_peaks.clone(),
-            self.skill_total_length,
             self.skill_current_section_peak,
             self.skill_current_section_begin,
             self.skill_current_section_end,
