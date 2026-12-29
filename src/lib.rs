@@ -5,8 +5,8 @@
 //! while also providing a significant [boost in performance](#speed).
 //!
 //! Last commits of the ported code:
-//!   - [osu!lazer] : `28c846b4d9366484792e27f4729cd1afa2cdeb66` (2025-10-13)
-//!   - [osu!tools] : `ab97b64f60901952926b2121ddffb8976d7f8775` (2025-10-16)
+//!   - [osu!lazer] : `ec29d9fdbc4b5713169375b119b3b5c8083375b1` (2026-07-09)
+//!   - [osu!tools] : `f8bc6aa72b3b2f00c7bbbce3e5caa566919afa26` (2026-07-05)
 //!
 //! News posts of the latest updates: <https://osu.ppy.sh/home/news/2025-10-29-performance-points-star-rating-updates>
 //!
