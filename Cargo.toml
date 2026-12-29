@@ -10,6 +10,7 @@ documentation = "https://docs.rs/rosu-pp/"
 description = "Difficulty and performance calculation for osu!"
 keywords = ["osu", "pp", "stars", "performance", "difficulty"]
 rust-version = "1.90"
+exclude = ["resources"]
 
 [features]
 default = []
