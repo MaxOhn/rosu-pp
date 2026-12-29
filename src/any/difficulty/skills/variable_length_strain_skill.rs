@@ -1,5 +1,5 @@
 use crate::{
-    any::difficulty::skills::skill::Skill,
+    any::{StrainSegment, difficulty::skills::skill::Skill},
     util::traits::{IEnumerable, IOrderedEnumerable},
 };
 
@@ -44,7 +44,11 @@ pub trait VariableLengthStrainSkill: Skill {
         objects: &Self::DifficultyObjects<'a>,
     ) -> f64;
 
-    fn into_current_strain_peaks(self) -> Vec<StrainPeak>;
+    /// Returns the strain timeline as time-ordered, non-overlapping segments.
+    ///
+    /// Unlike the difficulty value, which evicts old sections, the segments
+    /// cover the whole beatmap.
+    fn into_strain_segments(self) -> Vec<StrainSegment>;
 
     fn get_current_strain_peaks(
         mut strain_peaks: Vec<StrainPeak>,

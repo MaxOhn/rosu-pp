@@ -1,4 +1,32 @@
+//! Strain timelines for visualizing the difficulty of a beatmap over time.
+//!
+//! Each skill of a ruleset contributes a timeline of [`StrainSegment`]s:
+//! time-ordered, non-overlapping segments covering the map in ms.
+//! Segments are suitable to plot as a difficulty-over-time graph, e.g. as a
+//! bar per segment with height `strain`.
+//!
+//! The per-mode result types ([`Strains`] or the individual
+//! `OsuStrains`/`TaikoStrains`/`CatchStrains`/`ManiaStrains`) contain one
+//! segment list per skill.
+//!
+//! Unlike the star rating's strain *peaks* (which evict old sections), the
+//! segments cover the whole beatmap.
+
 use crate::{catch::CatchStrains, mania::ManiaStrains, osu::OsuStrains, taiko::TaikoStrains};
+
+/// A single section of a skill's strain timeline.
+///
+/// Segments of the same skill are ordered by time and do not overlap.
+/// The covered time interval is `[start, end)` in ms.
+#[derive(Clone, Copy, Debug, PartialEq)]
+pub struct StrainSegment {
+    /// Start time of the segment in ms.
+    pub start: f64,
+    /// End time of the segment in ms.
+    pub end: f64,
+    /// Strain value of the segment.
+    pub strain: f64,
+}
 
 /// The result of calculating the strains on a map.
 ///
@@ -9,18 +37,6 @@ pub enum Strains {
     Taiko(TaikoStrains),
     Catch(CatchStrains),
     Mania(ManiaStrains),
-}
-
-impl Strains {
-    /// Time inbetween two strains in ms.
-    pub const fn section_len(&self) -> f64 {
-        match self {
-            Strains::Osu(_) => OsuStrains::SECTION_LEN,
-            Strains::Taiko(_) => TaikoStrains::SECTION_LEN,
-            Strains::Catch(_) => CatchStrains::SECTION_LEN,
-            Strains::Mania(_) => ManiaStrains::SECTION_LEN,
-        }
-    }
 }
 
 macro_rules! from_mode_strains {

@@ -1,5 +1,5 @@
 use crate::{
-    any::difficulty::skills::skill::Skill,
+    any::{StrainSegment, difficulty::skills::skill::Skill},
     util::traits::{IEnumerable, IOrderedEnumerable},
 };
 
@@ -40,6 +40,12 @@ pub trait StrainSkill: Skill {
     ) -> f64;
 
     fn into_current_strain_peaks(self) -> Vec<f64>;
+
+    /// Returns the strain timeline as time-ordered, non-overlapping segments.
+    ///
+    /// The final segment's `end` is the end of the last section, which may
+    /// extend beyond the last hit object.
+    fn into_strain_segments(self) -> Vec<StrainSegment>;
 
     fn get_current_strain_peaks(mut strain_peaks: Vec<f64>, current_section_peak: f64) -> Vec<f64> {
         strain_peaks.push(current_section_peak);

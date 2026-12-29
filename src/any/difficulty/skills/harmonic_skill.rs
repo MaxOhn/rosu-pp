@@ -29,8 +29,6 @@ pub trait HarmonicSkill: Skill {
         difficulties
     }
 
-    fn into_transformed_difficulties(self) -> Vec<f64>;
-
     /// Returns `(difficulty_value, object_weight_sum)`.
     fn difficulty_value(transformed_object_difficulties: Vec<f64>) -> (f64, f64);
 

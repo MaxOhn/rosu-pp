@@ -133,6 +133,7 @@ macro_rules! __define_skill_impl {
                 skill_total_length f64 = 0.0, // <-
                 skill_strain_peaks Vec<crate::any::difficulty::skills::variable_length_strain_skill::StrainPeak> = Vec::with_capacity(256), // <-
                 skill_queued_strains Vec<(f64, f64)> = Vec::with_capacity(256), // <-
+                skill_strain_segments Vec<crate::any::strains::StrainSegment> = Vec::with_capacity(256), // <-
             }
             $( $rest )*
         }
@@ -153,6 +154,7 @@ macro_rules! __define_skill_impl {
                 skill_current_section_peak f64 = 0.0, // <-
                 skill_current_section_end f64 = 0.0,  // <-
                 skill_strain_peaks Vec<f64> = Vec::with_capacity(256), // <-
+                skill_strain_segments Vec<crate::any::strains::StrainSegment> = Vec::with_capacity(256), // <-
             }
             $( $rest )*
         }
@@ -371,6 +373,20 @@ macro_rules! __define_skill_impl {
                 strain
             }
 
+            fn into_strain_segments(self) -> Vec<crate::any::strains::StrainSegment> {
+                let section_length = f64::from(Self::SECTION_LENGTH);
+                let mut segments = self.skill_strain_segments;
+
+                // Append the final open section.
+                segments.push(crate::any::strains::StrainSegment {
+                    start: self.skill_current_section_end - section_length,
+                    end: self.skill_current_section_end,
+                    strain: self.skill_current_section_peak,
+                });
+
+                segments
+            }
+
             #[expect(unused_variables, reason = "placeholder")]
             fn strain_value_at<'a>(
                 &mut self,
@@ -390,6 +406,11 @@ macro_rules! __define_skill_impl {
 
             fn save_current_peak(&mut self) {
                 self.skill_strain_peaks.push(self.skill_current_section_peak);
+                self.skill_strain_segments.push(crate::any::strains::StrainSegment {
+                    start: self.skill_current_section_end - f64::from(Self::SECTION_LENGTH),
+                    end: self.skill_current_section_end,
+                    strain: self.skill_current_section_peak,
+                });
             }
 
             fn start_new_section_from<'a>(
@@ -519,7 +540,7 @@ macro_rules! __define_skill_impl {
                 curr: &Self::DifficultyObject<'a>,
                 objects: &Self::DifficultyObjects<'a>,
             ) -> f64 {
-                todo!()
+                unimplemented!()
             }
 
             fn backfill_peaks<'a>(
@@ -565,6 +586,11 @@ macro_rules! __define_skill_impl {
                 let peak = crate::any::difficulty::skills::variable_length_strain_skill::StrainPeak::new(self.skill_current_section_peak, section_length);
 
                 self.skill_strain_peaks.cs_add_in_place(peak);
+                self.skill_strain_segments.push(crate::any::strains::StrainSegment {
+                    start: self.skill_current_section_begin,
+                    end: self.skill_current_section_begin + section_length,
+                    strain: self.skill_current_section_peak,
+                });
                 self.skill_total_length += section_length;
 
                 // * Remove from the back of our strain peaks if there's any which are too deep to contribute to difficulty.
@@ -598,8 +624,16 @@ macro_rules! __define_skill_impl {
                 todo!()
             }
 
-            fn into_current_strain_peaks(self) -> Vec<crate::any::difficulty::skills::variable_length_strain_skill::StrainPeak> {
-                self.skill_strain_peaks
+            fn into_strain_segments(self) -> Vec<crate::any::strains::StrainSegment> {
+                let mut segments = self.skill_strain_segments;
+
+                segments.push(crate::any::strains::StrainSegment {
+                    start: self.skill_current_section_begin,
+                    end: self.skill_current_section_end,
+                    strain: self.skill_current_section_peak,
+                });
+
+                segments
             }
 
             fn count_top_weighted_strains(&self, difficulty_value: f64) -> f64 {
@@ -623,10 +657,6 @@ macro_rules! __define_skill_impl {
                 objects: &Self::DifficultyObjects<'a>,
             ) -> f64 {
                 self.object_difficulty_of(curr, objects)
-            }
-
-            fn into_transformed_difficulties(self) -> Vec<f64> {
-                self.get_transformed_difficulties(self.get_object_difficulties().to_vec())
             }
 
             fn difficulty_value(transformed_object_difficulties: Vec<f64>) -> (f64, f64) {

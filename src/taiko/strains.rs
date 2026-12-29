@@ -1,6 +1,6 @@
 use crate::{
     Beatmap, Difficulty,
-    any::difficulty::skills::strain_skill::StrainSkill,
+    any::{difficulty::skills::strain_skill::StrainSkill, strains::StrainSegment},
     model::mode::ConvertError,
     taiko::{convert::prepare_map, difficulty::DifficultyValues},
 };
@@ -12,21 +12,16 @@ use super::difficulty::TaikoSkills;
 /// Suitable to plot the difficulty of a map over time.
 #[derive(Clone, Debug, PartialEq)]
 pub struct TaikoStrains {
-    /// Strain peaks of the color skill.
-    pub color: Vec<f64>,
-    /// Strain peaks of the reading skill.
-    pub reading: Vec<f64>,
-    /// Strain peaks of the rhythm skill.
-    pub rhythm: Vec<f64>,
-    /// Strain peaks of the stamina skill.
-    pub stamina: Vec<f64>,
-    /// Strain peaks of the single color stamina skill.
-    pub single_color_stamina: Vec<f64>,
-}
-
-impl TaikoStrains {
-    /// Time between two strains in ms.
-    pub const SECTION_LEN: f64 = 400.0;
+    /// Strain segments of the color skill.
+    pub color: Vec<StrainSegment>,
+    /// Strain segments of the reading skill.
+    pub reading: Vec<StrainSegment>,
+    /// Strain segments of the rhythm skill.
+    pub rhythm: Vec<StrainSegment>,
+    /// Strain segments of the stamina skill.
+    pub stamina: Vec<StrainSegment>,
+    /// Strain segments of the single color stamina skill.
+    pub single_color_stamina: Vec<StrainSegment>,
 }
 
 pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<TaikoStrains, ConvertError> {
@@ -51,10 +46,10 @@ pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<TaikoStrains, C
     } = values.skills;
 
     Ok(TaikoStrains {
-        color: color.into_current_strain_peaks(),
-        reading: reading.into_current_strain_peaks(),
-        rhythm: rhythm.into_current_strain_peaks(),
-        stamina: stamina.into_current_strain_peaks(),
-        single_color_stamina: single_color_stamina.into_current_strain_peaks(),
+        color: color.into_strain_segments(),
+        reading: reading.into_strain_segments(),
+        rhythm: rhythm.into_strain_segments(),
+        stamina: stamina.into_strain_segments(),
+        single_color_stamina: single_color_stamina.into_strain_segments(),
     })
 }
