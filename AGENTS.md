@@ -27,7 +27,8 @@ The two C# repositories can be expected to be at `../osu/` and `../osu-tools/`.
 All gates use **`to_bits()` equality** (no tolerance). Run: `cargo nextest run`.
 
 Note: the osu!standard and taiko ext gates (`ext_osu`, `ext_acc_osu`, `ext_taiko`,
-`ext_acc_taiko`) are `#[cfg(windows)]`-gated. C# `Math.Pow` and Rust `f64::powf`
+`ext_acc_taiko` in both `tests/difficulty.rs` and `tests/performance.rs`) are
+`#[cfg(windows)]`-gated. C# `Math.Pow` and Rust `f64::powf`
 both delegate to the platform libm (CRT on Windows, glibc on Linux) and differ by
 up to 1 ULP per call, which compounds through the powf-based strain decay into
 1-4 ULP diffs against refs baked on a different platform (proven by a 200k-input

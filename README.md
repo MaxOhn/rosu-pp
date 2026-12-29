@@ -65,8 +65,8 @@ println!("Stars: {stars} | PP: {pp}/{max_pp}");
 Gradually calculating attributes provides an efficient way to process each hitobject
 separately and calculate the attributes only up to that point.
 
-For difficulty attributes, there is `GradualDifficulty` which implements `Iterator`
-and for performance attributes there is `GradualPerformance` which requires the current
+For difficulty attributes, there is [`GradualDifficulty`] which implements `Iterator`
+and for performance attributes there is [`GradualPerformance`] which requires the current
 score state.
 
 ```rust
@@ -149,5 +149,7 @@ Using `rosu-pp` from other languages than Rust:
 [rosu-pp-js]: https://github.com/MaxOhn/rosu-pp-js
 [rosu-pp-py]: https://github.com/MaxOhn/rosu-pp-py
 [benchmark]: https://gist.github.com/MaxOhn/625af10011f6d7e13a171b08ccf959ff
+[`GradualDifficulty`]: https://docs.rs/rosu-pp/latest/rosu_pp/any/difficulty/gradual/enum.GradualDifficulty.html
+[`GradualPerformance`]: https://docs.rs/rosu-pp/latest/rosu_pp/any/performance/gradual/enum.GradualPerformance.html
 
 <!-- cargo-rdme end -->
