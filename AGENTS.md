@@ -26,6 +26,15 @@ The two C# repositories can be expected to be at `../osu/` and `../osu-tools/`.
 
 All gates use **`to_bits()` equality** (no tolerance). Run: `cargo nextest run`.
 
+Note: the osu!standard and taiko ext gates (`ext_osu`, `ext_acc_osu`, `ext_taiko`,
+`ext_acc_taiko`) are `#[cfg(windows)]`-gated. C# `Math.Pow` and Rust `f64::powf`
+both delegate to the platform libm (CRT on Windows, glibc on Linux) and differ by
+up to 1 ULP per call, which compounds through the powf-based strain decay into
+1-4 ULP diffs against refs baked on a different platform (proven by a 200k-input
+`powf` fuzz: C# and Rust are bit-identical per-platform, but Windows and Linux
+differ). The mania/catch gates pass on both platforms and stay un-gated. Refs are
+baked on Windows; keep it that way when regenerating.
+
 ## Reference gates
 
 - Regenerate C# refs: `python scripts/gen_ext_refs.py <mode> scripts/manifest_<mode>.txt tests/data/ext_refs_<mode>.rs` where `<mode>` is `osu` (manifest `scripts/manifest_osu.txt`), `mania` (`scripts/manifest_mania.txt`), `catch` (`scripts/manifest_catch.txt`) or `taiko` (`scripts/manifest_taiko.txt`), plus `python scripts/gen_ext_acc_refs.py <mode> scripts/manifest_<mode>.txt tests/data/ext_acc_refs_<mode>.rs` (same `<mode>` / manifest, for the non-SS non-full-combo gates). All shell out to `dotnet run --no-build -- simulate <mode> ...` in the sibling `../osu-tools/PerformanceCalculator` repo.

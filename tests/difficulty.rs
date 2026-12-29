@@ -479,7 +479,13 @@ impl AssertEq for ManiaDifficultyAttributes {
 /// Bit-exact difficulty-attribute parity across 18 diverse osu!standard maps
 /// (low OD<5, rate-change, spinner-heavy) x 7 mod combos, against C# refs.
 /// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest_osu.txt tests/data/ext_refs_osu.rs`.
+///
+/// Windows-only: C# `Math.Pow` and Rust `f64::powf` both delegate to the
+/// platform libm (CRT on Windows, glibc on Linux) and differ by up to 1 ULP
+/// per call, which compounds through the powf-based strain decay into 1-4 ULP
+/// diffs against refs baked on a different platform. See AGENTS.md.
 #[test]
+#[cfg(windows)]
 fn ext_osu() {
     for ext in EXT_REFS {
         let map = Beatmap::from_path(ext.path).unwrap();
@@ -564,7 +570,10 @@ fn ext_catch() {
 /// across 2 maps (1 native taiko, 1 osu!standard convert) x 7 mod combos,
 /// against C# refs. Regenerate refs:
 /// `python scripts/gen_ext_refs.py taiko scripts/manifest_taiko.txt tests/data/ext_refs_taiko.rs`.
+///
+/// Windows-only for the same libm `powf` reason as `ext_osu`. See AGENTS.md.
 #[test]
+#[cfg(windows)]
 fn ext_taiko() {
     for ext in TAIKO_EXT_REFS {
         let map = Beatmap::from_path(ext.path).unwrap();

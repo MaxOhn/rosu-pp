@@ -279,7 +279,13 @@ fn ext_osu() {
 /// miss penalties, `speed_deviation`, the accuracy pp-component and the
 /// flashlight combo scaling) all run and are compared bit-exactly.
 /// Regenerate refs: `python scripts/gen_ext_acc_refs.py scripts/manifest_osu.txt tests/data/ext_acc_refs_osu.rs`.
+///
+/// Windows-only: C# `Math.Pow` and Rust `f64::powf` both delegate to the
+/// platform libm (CRT on Windows, glibc on Linux) and differ by up to 1 ULP
+/// per call, which compounds through the powf-based strain decay into 1-4 ULP
+/// diffs against refs baked on a different platform. See AGENTS.md.
 #[test]
+#[cfg(windows)]
 fn ext_acc_osu() {
     for ext in EXT_ACC_REFS {
         let map = Beatmap::from_path(ext.path).unwrap();
@@ -401,7 +407,10 @@ fn ext_acc_catch() {
 /// maps x 7 mod combos as `ext_taiko`. Each case pins the exact hit-result
 /// counts; both sides derive the accuracy from them.
 /// Regenerate refs: `python scripts/gen_ext_acc_refs.py taiko scripts/manifest_taiko.txt tests/data/ext_acc_refs_taiko.rs`.
+///
+/// Windows-only for the same libm `powf` reason as `ext_acc_osu`. See AGENTS.md.
 #[test]
+#[cfg(windows)]
 fn ext_acc_taiko() {
     for ext in TAIKO_EXT_ACC_REFS {
         let map = Beatmap::from_path(ext.path).unwrap();
