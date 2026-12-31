@@ -1,3 +1,41 @@
+# Unreleased
+
+Updated the difficulty and performance calculation of osu!, osu!taiko and
+osu!catch for the 2026 Q2 update ([#84]). See osu!'s newspost for more info:
+<https://osu.ppy.sh/home/news/2026-07-03-performance-points-star-rating-updates>
+
+osu!mania was not updated but received some refactoring.
+
+### Breaking
+
+- Reworked the strains API. Each skill's strain data is now a
+  `Vec<StrainSegment>` of time-ordered, non-overlapping time intervals
+  `[start, end)` instead of a uniform `Vec<f64>` sampled at fixed section
+  boundaries. The `SECTION_LEN` constants of the mode-specific `*Strains`
+  types have been removed, since the segments are self-describing.
+- Added the `OsuDifficultyAttributes` fields `reading` and
+  `reading_difficult_note_count`, the `OsuPerformanceAttributes` field
+  `pp_reading`, and the `OsuStrains` field `reading`.
+
+### Fixed
+
+- Fixed the decoding of mania hold notes without a colon after their end
+  time ([#83] - [@qt715]).
+- Fixed the decoding of beatmap format v128+ to keep float coordinates.
+- Fixed mania conversion: DualStages now doubles the column count, and
+  converted column positions now round-trip exactly.
+- Fixed osu!conversion: spinners no longer receive a stack offset.
+- Fixed catch conversion: hyper dash distances are now computed before the
+  Mirror mod is applied.
+- Fixed the Magnetised and Deflate mods to apply their settings with osu!'s
+  defaults and the correct f32 round trip.
+- Fixed `time_preempt` rounding with non-1.0 clock rates.
+- Fixed two classic-score porting slips ([#80] - [@kz-lemon4ik]): the reading miss penalty now
+  includes estimated slider breaks, and the legacy miss estimate caps the
+  full combo threshold by the slider count.
+
+Big thanks to [@myssto] for getting the ball rolling and everyone else involved!
+
 # v4.0.1 (2026-04-12)
 
 Fixed a bug about legacy score miss approximation
@@ -520,6 +558,9 @@ Big changes including the most recent [osu!](https://osu.ppy.sh/home/news/2022-0
 
 [@Pure-Peace]: https://github.com/Pure-Peace
 [@tsunyoku]: https://github.com/tsunyoku
+[@qt715]: https://github.com/qt715
+[@kz-lemon4ik]: https://github.com/kz-lemon4ik
+[@myssto]: https://github.com/myssto
 
 [#1]: https://github.com/MaxOhn/rosu-pp/pull/1
 [#2]: https://github.com/MaxOhn/rosu-pp/pull/2
@@ -544,6 +585,9 @@ Big changes including the most recent [osu!](https://osu.ppy.sh/home/news/2022-0
 [#68]: https://github.com/MaxOhn/rosu-pp/pull/68
 [#69]: https://github.com/MaxOhn/rosu-pp/pull/69
 [#71]: https://github.com/MaxOhn/rosu-pp/pull/71
+[#80]: https://github.com/MaxOhn/rosu-pp/pull/80
+[#83]: https://github.com/MaxOhn/rosu-pp/pull/83
+[#84]: https://github.com/MaxOhn/rosu-pp/pull/84
 
 [ZST]: https://doc.rust-lang.org/nomicon/exotic-sizes.html#zero-sized-types-zsts
 [`rosu-map`]: https://github.com/MaxOhn/rosu-map
