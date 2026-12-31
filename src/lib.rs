@@ -114,14 +114,14 @@
 //! Results of a rudimentary [benchmark] of osu!lazer and rosu-pp:
 //! ```txt
 //! osu!lazer:
-//! Decoding maps:            Median: 325.18ms | Mean: 325.50ms
-//! Calculating difficulties: Median: 568.63ms | Mean: 575.97ms
-//! Calculating performances: Median: 256.00µs | Mean: 240.40µs
+//! Decoding maps:            Median: 96.42ms | Mean: 96.50ms
+//! Calculating difficulties: Median: 187.24ms | Mean: 186.72ms
+//! Calculating performances: Median: 78.50µs | Mean: 80.10µs
 //!
 //! rosu-pp:
-//! Decoding maps:            Median: 46.03ms | Mean: 47.13ms
-//! Calculating difficulties: Median: 82.11ms | Mean: 84.27ms
-//! Calculating performances: Median: 40.57µs | Mean: 43.41µs
+//! Decoding maps:            Median: 14.71ms | Mean: 14.86ms
+//! Calculating difficulties: Median: 45.28ms | Mean: 45.43ms
+//! Calculating performances: Median: 14.78µs | Mean: 14.84µs
 //! ```
 //!
 //! ## Features
