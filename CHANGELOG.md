@@ -1,4 +1,4 @@
-# Unreleased
+# v5.0.0 (2026-12-31)
 
 Updated the difficulty and performance calculation of osu!, osu!taiko and
 osu!catch for the 2026 Q2 update ([#84]). See osu!'s newspost for more info:
@@ -36,7 +36,7 @@ osu!mania was not updated but received some refactoring.
 
 Big thanks to [@myssto] for getting the ball rolling and everyone else involved!
 
-# v4.0.1 (2026-04-12)
+## v4.0.1 (2026-04-12)
 
 Fixed a bug about legacy score miss approximation
 
