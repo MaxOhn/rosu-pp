@@ -1,6 +1,6 @@
 use crate::{
     Beatmap,
-    any::{Difficulty, difficulty::skills::StrainSkill},
+    any::{Difficulty, difficulty::skills::strain_skill::StrainSkill, strains::StrainSegment},
     catch::{convert::prepare_map, difficulty::DifficultyValues},
     model::mode::ConvertError,
 };
@@ -8,15 +8,12 @@ use crate::{
 /// The result of calculating the strains on a osu!catch map.
 ///
 /// Suitable to plot the difficulty of a map over time.
+///
+/// Every segment covers a time interval `[start, end)` in ms.
 #[derive(Clone, Debug, PartialEq)]
 pub struct CatchStrains {
-    /// Strain peaks of the movement skill.
-    pub movement: Vec<f64>,
-}
-
-impl CatchStrains {
-    /// Time between two strains in ms.
-    pub const SECTION_LEN: f64 = 750.0;
+    /// Strain segments of the movement skill.
+    pub movement: Vec<StrainSegment>,
 }
 
 pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<CatchStrains, ConvertError> {
@@ -24,6 +21,6 @@ pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<CatchStrains, C
     let DifficultyValues { movement, .. } = DifficultyValues::calculate(difficulty, &map);
 
     Ok(CatchStrains {
-        movement: movement.into_current_strain_peaks(),
+        movement: movement.into_strain_segments(),
     })
 }

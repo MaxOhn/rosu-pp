@@ -1,8 +1,10 @@
 use std::cmp;
 
 use crate::{
+    GameMods,
     any::difficulty::object::IDifficultyObject,
     osu::{difficulty::object::OsuDifficultyObject, object::OsuObjectKind},
+    util::difficulty as diff_utils,
 };
 
 pub struct FlashlightEvaluator {
@@ -32,7 +34,7 @@ impl FlashlightEvaluator {
         &self,
         curr: &'a OsuDifficultyObject<'a>,
         diff_objects: &'a [OsuDifficultyObject<'a>],
-        hidden: bool,
+        mods: &GameMods,
     ) -> f64 {
         if curr.base.is_spinner() {
             return 0.0;
@@ -44,7 +46,7 @@ impl FlashlightEvaluator {
         let mut small_dist_nerf = 1.0;
         let mut cumulative_strain_time = 0.0;
 
-        let mut result = 0.0;
+        let mut flashlight_difficulty = 0.0;
 
         let mut last_obj = osu_curr;
 
@@ -56,9 +58,8 @@ impl FlashlightEvaluator {
                 break;
             };
 
-            cumulative_strain_time += last_obj.adjusted_delta_time;
-
             let curr_hit_obj = curr_obj.base;
+            cumulative_strain_time += last_obj.adjusted_delta_time;
 
             if !curr_obj.base.is_spinner() {
                 let jump_dist = f64::from(
@@ -79,15 +80,18 @@ impl FlashlightEvaluator {
                         * (1.0
                             - osu_curr.opacity_at(
                                 curr_hit_obj.start_time,
-                                hidden,
+                                mods.hd_full_fade(),
                                 self.time_preempt,
                                 self.time_fade_in,
                             ));
 
-                result += stack_nerf * opacity_bonus * self.scaling_factor * jump_dist
-                    / cumulative_strain_time;
+                flashlight_difficulty +=
+                    stack_nerf * opacity_bonus * self.scaling_factor * jump_dist
+                        / cumulative_strain_time;
 
-                if let Some((curr_obj_angle, osu_curr_angle)) = curr_obj.angle.zip(osu_curr.angle) {
+                if let (Some(curr_obj_angle), Some(osu_curr_angle)) =
+                    (curr_obj.angle, osu_curr.angle)
+                {
                     // * Objects further back in time should count less for the nerf.
                     if (curr_obj_angle - osu_curr_angle).abs() < 0.02 {
                         angle_repeat_count += (1.0 - 0.1 * i as f64).max(0.0);
@@ -98,15 +102,15 @@ impl FlashlightEvaluator {
             last_obj = curr_obj;
         }
 
-        result = (small_dist_nerf * result).powf(2.0);
+        flashlight_difficulty = diff_utils::pow(small_dist_nerf * flashlight_difficulty, 2);
 
         // * Additional bonus for Hidden due to there being no approach circles.
-        if hidden {
-            result *= 1.0 + Self::HIDDEN_BONUS;
+        if mods.hd() {
+            flashlight_difficulty *= 1.0 + Self::HIDDEN_BONUS;
         }
 
         // * Nerf patterns with repeated angles.
-        result *= Self::MIN_ANGLE_MULTIPLIER
+        flashlight_difficulty *= Self::MIN_ANGLE_MULTIPLIER
             + (1.0 - Self::MIN_ANGLE_MULTIPLIER) / (angle_repeat_count + 1.0);
 
         let mut slider_bonus = 0.0;
@@ -116,9 +120,13 @@ impl FlashlightEvaluator {
             let pixel_travel_dist = osu_curr.lazy_travel_dist / self.scaling_factor;
 
             // * Reward sliders based on velocity.
-            slider_bonus = ((pixel_travel_dist / osu_curr.travel_time - Self::MIN_VELOCITY)
-                .max(0.0))
-            .powf(0.5);
+            slider_bonus = f64::powf(
+                f64::max(
+                    0.0,
+                    pixel_travel_dist / osu_curr.travel_time - Self::MIN_VELOCITY,
+                ),
+                0.5,
+            );
 
             // * Longer sliders require more memorisation.
             slider_bonus *= pixel_travel_dist;
@@ -131,8 +139,8 @@ impl FlashlightEvaluator {
             }
         }
 
-        result += slider_bonus * Self::SLIDER_MULTIPLIER;
+        flashlight_difficulty += slider_bonus * Self::SLIDER_MULTIPLIER;
 
-        result
+        flashlight_difficulty
     }
 }

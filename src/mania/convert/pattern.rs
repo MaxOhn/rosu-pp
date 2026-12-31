@@ -2,7 +2,10 @@ use std::mem;
 
 use rosu_map::util::Pos;
 
-use crate::model::hit_object::{HitObject, HitObjectKind, HoldNote};
+use crate::{
+    mania::object::ManiaObject,
+    model::hit_object::{HitObject, HitObjectKind, HoldNote},
+};
 
 use super::pattern_generator::{
     end_time_object::EndTimeObjectPatternGenerator, hit_object::HitObjectPatternGenerator,
@@ -169,10 +172,27 @@ impl Pattern {
     }
 }
 
-fn column_to_pos(column: u8, total_columns: i32) -> f32 {
+pub(super) fn column_to_pos(column: u8, total_columns: i32) -> f32 {
     let divisor = 512.0 / total_columns as f32;
+    let pos = (f32::from(column) * divisor).ceil();
 
-    (f32::from(column) * divisor).ceil()
+    // The position must round-trip exactly back to `column` through
+    // `ManiaObject::column`, because C# stores the column as an exact integer
+    // and every later step (pattern generation, difficulty) re-derives it from
+    // the position. For some column counts the f32 rounding of
+    // `column * divisor` makes `pos / divisor` land just below the column
+    // boundary (e.g. 14 columns: column 7 -> 256.0 -> 6.9999995 -> 6), in
+    // which case bump to the next representable f32.
+    if ManiaObject::column(pos, total_columns as f32) != column as usize {
+        debug_assert_eq!(
+            ManiaObject::column(f32::from_bits(pos.to_bits() + 1), total_columns as f32),
+            column as usize
+        );
+
+        return f32::from_bits(pos.to_bits() + 1);
+    }
+
+    pos
 }
 
 #[derive(Copy, Clone, Default)]

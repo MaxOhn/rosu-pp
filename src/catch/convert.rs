@@ -75,15 +75,20 @@ pub fn convert_objects(
         palpable_objects.extend(new_objects);
     }
 
+    palpable_objects.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
+
+    // `CatchModMirror` is an `IApplicableToBeatmap` mod, i.e. it is applied
+    // after `CatchBeatmapProcessor.PostProcess`, which is where the hyper
+    // dash distances are initialized. Therefore the hyper dash chain must
+    // be computed on the pre-mirror positions.
+    initialize_hyper_dash(cs, &mut palpable_objects);
+
     if let Reflection::Horizontal = reflection {
         for h in palpable_objects.iter_mut() {
             h.x = PLAYFIELD_WIDTH - h.x;
             h.x_offset = -h.x_offset;
         }
     }
-
-    palpable_objects.sort_by(|a, b| a.start_time.total_cmp(&b.start_time));
-    initialize_hyper_dash(cs, &mut palpable_objects);
 
     palpable_objects
 }

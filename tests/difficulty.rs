@@ -1,3 +1,8 @@
+#![expect(
+    clippy::excessive_precision,
+    reason = "values are copy-pasted from osu-tools"
+)]
+
 use std::panic::{self, UnwindSafe};
 
 use rosu_pp::{
@@ -11,6 +16,11 @@ use rosu_pp::{
 use self::common::*;
 
 mod common;
+
+include!("data/ext_refs_osu.rs");
+include!("data/ext_refs_mania.rs");
+include!("data/ext_refs_catch.rs");
+include!("data/ext_refs_taiko.rs");
 
 macro_rules! test_cases {
     ( $mode:ident: $path:ident {
@@ -32,20 +42,8 @@ macro_rules! test_cases {
             run(&actual, &expected, mods);
         )*
     };
-    ( @Osu {
-        aim: $aim:literal,
-        aim_difficult_slider_count: $aim_difficult_slider_count:literal,
-        speed: $speed:literal,
-        flashlight: $flashlight:literal,
-        slider_factor: $slider_factor:literal,
-        aim_top_weighted_slider_factor: $aim_top_weighted_slider_factor:literal,
-        speed_top_weighted_slider_factor: $speed_top_weighted_slider_factor:literal,
-        speed_note_count: $speed_note_count:literal,
-        aim_difficult_strain_count: $aim_difficult_strain_count:literal,
-        speed_difficult_strain_count: $speed_difficult_strain_count:literal,
-        nested_score_per_object: $nested_score_per_object:literal,
-        legacy_score_base_multiplier: $legacy_score_base_multiplier:literal,
-        maximum_legacy_combo_score: $maximum_legacy_combo_score:literal,
+    ( @OsuBasic {
+        mods: $mods:expr,
         ar: $ar:literal,
         great_hit_window: $great_hit_window:literal,
         ok_hit_window: $ok_hit_window:literal,
@@ -55,35 +53,18 @@ macro_rules! test_cases {
         n_sliders: $n_sliders:literal,
         n_large_ticks: $n_large_ticks:literal,
         n_spinners: $n_spinners:literal,
-        stars: $stars:literal,
-        max_combo: $max_combo:literal,
     }) => {
-        OsuDifficultyAttributes {
-            aim: $aim,
-            aim_difficult_slider_count: $aim_difficult_slider_count,
-            speed: $speed,
-            flashlight: $flashlight,
-            slider_factor: $slider_factor,
-            aim_top_weighted_slider_factor: $aim_top_weighted_slider_factor,
-            speed_top_weighted_slider_factor: $speed_top_weighted_slider_factor,
-            speed_note_count: $speed_note_count,
-            aim_difficult_strain_count: $aim_difficult_strain_count,
-            speed_difficult_strain_count: $speed_difficult_strain_count,
-            nested_score_per_object: $nested_score_per_object,
-            legacy_score_base_multiplier: $legacy_score_base_multiplier,
-            maximum_legacy_combo_score: $maximum_legacy_combo_score,
-            ar: $ar,
-            great_hit_window: $great_hit_window,
-            ok_hit_window: $ok_hit_window,
-            meh_hit_window: $meh_hit_window,
-            hp: $hp,
-            n_circles: $n_circles,
-            n_sliders: $n_sliders,
-            n_large_ticks: $n_large_ticks,
-            n_spinners: $n_spinners,
-            stars: $stars,
-            max_combo: $max_combo,
-        }
+        let map = Beatmap::from_path(common::OSU).unwrap();
+        let actual = Difficulty::new().mods($mods).calculate_for_mode::<Osu>(&map).unwrap();
+        assert_eq_float(actual.ar as f32, $ar as f32);
+        assert_eq_float(actual.great_hit_window, $great_hit_window);
+        assert_eq_float(actual.ok_hit_window, $ok_hit_window);
+        assert_eq_float(actual.meh_hit_window, $meh_hit_window);
+        assert_eq_float(actual.hp, $hp);
+        assert_eq!(actual.n_circles, $n_circles);
+        assert_eq!(actual.n_sliders, $n_sliders);
+        assert_eq!(actual.n_large_ticks, $n_large_ticks);
+        assert_eq!(actual.n_spinners, $n_spinners);
     };
     ( @Taiko {
         stamina: $stamina:literal,
@@ -150,193 +131,44 @@ macro_rules! test_cases {
 
 #[test]
 fn basic_osu() {
-    #[cfg(target_os = "windows")]
-    test_cases! {
-        Osu: OSU {
-            NM => {
-                aim: 3.021506412510076,
-                aim_difficult_slider_count: 180.33980678704012,
-                speed: 2.5263145770639976,
-                flashlight: 0.0,
-                slider_factor: 0.9847225384137204,
-                aim_top_weighted_slider_factor: 1.3996332540321264,
-                speed_top_weighted_slider_factor: 0.6014562852677632,
-                speed_note_count: 202.24319351543616,
-                aim_difficult_strain_count: 108.47555309841259,
-                speed_difficult_strain_count: 78.39830024782772,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 9.300000190734863,
-                great_hit_window: 26.5,
-                ok_hit_window: 68.5,
-                meh_hit_window: 110.5,
-                hp: 5.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 5.740766046562339,
-                max_combo: 909,
-            };
-            HD => {
-                aim: 3.121489829231887,
-                aim_difficult_slider_count: 180.33980678704012,
-                speed: 2.614171127905441,
-                flashlight: 0.0,
-                slider_factor: 0.9847225384137204,
-                aim_top_weighted_slider_factor: 1.3996332540321264,
-                speed_top_weighted_slider_factor: 0.6014562852677632,
-                speed_note_count: 202.24319351543616,
-                aim_difficult_strain_count: 108.47555309841259,
-                speed_difficult_strain_count: 78.39830024782772,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 9.300000190734863,
-                great_hit_window: 26.5,
-                ok_hit_window: 68.5,
-                meh_hit_window: 110.5,
-                hp: 5.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 5.934133851244851,
-                max_combo: 909,
-            };
-            HR => {
-                aim: 3.4309052630747257,
-                aim_difficult_slider_count: 187.20300643263465,
-                speed: 2.6813963801152716,
-                flashlight: 0.0,
-                slider_factor: 0.9748562752795166,
-                aim_top_weighted_slider_factor: 1.3634873114118244,
-                speed_top_weighted_slider_factor: 0.6668815233244475,
-                speed_note_count: 185.01178339020348,
-                aim_difficult_strain_count: 112.28112750203013,
-                speed_difficult_strain_count: 74.53251006179151,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 10.0,
-                great_hit_window: 19.5,
-                ok_hit_window: 59.5,
-                meh_hit_window: 99.5,
-                hp: 7.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 6.375104448752039,
-                max_combo: 909,
-            };
-            DT => {
-                aim: 4.3662195513104525,
-                aim_difficult_slider_count: 195.41476682131653,
-                speed:  3.7793477426295814,
-                flashlight: 0.0,
-                slider_factor: 0.9787310737204966,
-                aim_top_weighted_slider_factor: 1.3819099517666353,
-                speed_top_weighted_slider_factor: 0.6923456235877925,
-                speed_note_count: 208.98215163620375,
-                aim_difficult_strain_count: 130.48279566301667,
-                speed_difficult_strain_count: 93.64469563382437,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 10.533333460489908,
-                great_hit_window: 17.666666666666668,
-                ok_hit_window: 45.666666666666664,
-                meh_hit_window: 73.66666666666667,
-                hp: 5.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 8.40182116136074,
-                max_combo: 909,
-            };
-            FL => {
-                aim: 3.021506412510076,
-                aim_difficult_slider_count: 180.33980678704012,
-                speed: 2.5263145770639976,
-                flashlight: 2.3005989208967885,
-                slider_factor: 0.9847225384137204,
-                aim_top_weighted_slider_factor: 1.3996332540321264,
-                speed_top_weighted_slider_factor: 0.6014562852677632,
-                speed_note_count: 202.24319351543616,
-                aim_difficult_strain_count: 108.47555309841259,
-                speed_difficult_strain_count: 78.39830024782772,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 9.300000190734863,
-                great_hit_window: 26.5,
-                ok_hit_window: 68.5,
-                meh_hit_window: 110.5,
-                hp: 5.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 6.864308231959398,
-                max_combo: 909,
-            };
-            HD EZ => {
-                aim: 2.9818506123002706,
-                aim_difficult_slider_count: 173.00759261125233,
-                speed: 2.511531850339625,
-                flashlight: 0.0,
-                slider_factor: 0.9931728395338801,
-                aim_top_weighted_slider_factor: 1.4758126955064637,
-                speed_top_weighted_slider_factor: 0.48777057881852615,
-                speed_note_count: 211.97339651166865,
-                aim_difficult_strain_count: 107.45480335487801,
-                speed_difficult_strain_count: 78.94432491731223,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 3.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 4.650000095367432,
-                great_hit_window: 52.5,
-                ok_hit_window: 103.5,
-                meh_hit_window: 154.5,
-                hp: 2.5,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 5.680319048111094,
-                max_combo: 909,
-            };
-            HD FL => {
-                aim: 3.121489829231887,
-                aim_difficult_slider_count: 180.33980678704012,
-                speed: 2.614171127905441,
-                flashlight: 2.620335643475851,
-                slider_factor: 0.9847225384137204,
-                aim_top_weighted_slider_factor: 1.3996332540321264,
-                speed_top_weighted_slider_factor: 0.6014562852677632,
-                speed_note_count: 202.24319351543616,
-                aim_difficult_strain_count: 108.47555309841259,
-                speed_difficult_strain_count: 78.39830024782772,
-                nested_score_per_object: 34.991680532445926,
-                legacy_score_base_multiplier: 5.0,
-                maximum_legacy_combo_score: 15729840.0,
-                ar: 9.300000190734863,
-                great_hit_window: 26.5,
-                ok_hit_window: 68.5,
-                meh_hit_window: 110.5,
-                hp: 5.0,
-                n_circles: 307,
-                n_sliders: 293,
-                n_large_ticks: 15,
-                n_spinners: 1,
-                stars: 7.2736222258399374,
-                max_combo: 909,
-            };
-        }
-    };
+    // Only the fields NOT covered by ext_osu (hit windows, object counts, ar, hp).
+    // The difficulty/PP values (aim/speed/reading/flashlight/stars) are gated by ext_osu.
+    // ar/hp/hit-windows ARE mod-dependent, so all 7 mods are tested.
+    test_cases! { @OsuBasic {
+        mods: 0, // NM
+        ar: 9.300000190734863, great_hit_window: 26.5, ok_hit_window: 68.5, meh_hit_window: 110.5, hp: 5.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 8, // HD
+        ar: 9.300000190734863, great_hit_window: 26.5, ok_hit_window: 68.5, meh_hit_window: 110.5, hp: 5.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 16, // HR
+        ar: 10.0, great_hit_window: 19.5, ok_hit_window: 59.5, meh_hit_window: 99.5, hp: 7.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 64, // DT
+        ar: 10.533333460489908, great_hit_window: 17.666666666666668, ok_hit_window: 45.666666666666664, meh_hit_window: 73.66666666666667, hp: 5.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 1024, // FL
+        ar: 9.300000190734863, great_hit_window: 26.5, ok_hit_window: 68.5, meh_hit_window: 110.5, hp: 5.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 10, // HD EZ
+        ar: 4.650000095367432, great_hit_window: 52.5, ok_hit_window: 103.5, meh_hit_window: 154.5, hp: 2.5,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
+    test_cases! { @OsuBasic {
+        mods: 1032, // HD FL
+        ar: 9.300000190734863, great_hit_window: 26.5, ok_hit_window: 68.5, meh_hit_window: 110.5, hp: 5.0,
+        n_circles: 307, n_sliders: 293, n_large_ticks: 15, n_spinners: 1,
+    } }
 }
 
 #[test]
@@ -345,44 +177,44 @@ fn basic_taiko() {
     test_cases! {
         Taiko: TAIKO {
             NM => {
-                stamina: 2.0538739969959194,
-                rhythm: 0.20910773140367978,
-                color: 0.6533063635604147,
-                reading: 1.6783022238696096E-05,
+                stamina: 2.0922161217174127,
+                rhythm: 0.15668593055086977,
+                color: 0.6655024155624444,
+                reading: 1.70963310068196E-05,
                 great_hit_window: 34.5,
                 ok_hit_window: 79.5,
                 mono_stamina_factor: 2.585220903145618E-07,
-                mechanical_difficulty: 2.7071803605563343,
-                consistency_factor: 0.6315890845261888,
-                stars: 2.9163048749822527,
+                mechanical_difficulty: 2.757718537279857,
+                consistency_factor: 0.6314855249538754,
+                stars: 2.9144215641617333,
                 max_combo: 289,
                 is_convert: false,
             };
             HR => {
-                stamina: 1.7575509868953703,
-                rhythm: 0.1803685258404691,
-                color: 0.5590504800684293,
-                reading: 0.5006234843367281,
+                stamina: 1.7849266630109486,
+                rhythm: 0.134624894028623,
+                color: 0.5677582700493313,
+                reading: 0.5084212133728931,
                 great_hit_window: 28.5,
                 ok_hit_window: 67.5,
                 mono_stamina_factor: 2.585220903145618E-07,
-                mechanical_difficulty: 2.3166014669637995,
-                consistency_factor: 0.6323578625670226,
-                stars: 2.9975934771409967,
+                mechanical_difficulty: 2.3526849330602797,
+                consistency_factor: 0.6322607099238484,
+                stars: 2.9957310404617963,
                 max_combo: 289,
                 is_convert: false,
             };
             DT => {
-                stamina: 2.5520061698054346,
-                rhythm: 0.5994985831319557,
-                color: 0.7173945446143202,
-                reading: 0.18956996617034277,
+                stamina: 2.568005759306185,
+                rhythm: 0.570672991636439,
+                color: 0.7218921897845048,
+                reading: 0.19075845923759416,
                 great_hit_window: 23.0,
                 ok_hit_window: 53.0,
                 mono_stamina_factor: 2.465693827167051E-07,
-                mechanical_difficulty: 3.2694007144197546,
-                consistency_factor: 0.621885489483516,
-                stars: 4.058469263722054,
+                mechanical_difficulty: 3.2898979490906894,
+                consistency_factor: 0.6202990548778025,
+                stars: 4.051329399964723,
                 max_combo: 289,
                 is_convert: false,
             };
@@ -395,44 +227,44 @@ fn convert_taiko() {
     test_cases! {
         Taiko: OSU {
             NM => {
-                stamina: 2.207066240409116,
-                rhythm: 0.8365139147559882,
-                color: 0.8396618490452487,
-                reading: 1.0735173315689464,
+                stamina: 2.2228533914222286,
+                rhythm: 0.6028550725402863,
+                color: 0.8456679526084883,
+                reading: 1.0811962040551348,
                 great_hit_window: 22.5,
                 ok_hit_window: 56.5,
-                mono_stamina_factor: 0.0014311041774359666,
-                mechanical_difficulty: 3.0467280894543647,
-                consistency_factor: 0.6655548318078143,
-                stars: 4.9567593357792985,
+                mono_stamina_factor: 0.0014311041774359668,
+                mechanical_difficulty: 3.068521344030717,
+                consistency_factor: 0.6875624057993176,
+                stars: 4.752572620626138,
                 max_combo: 908,
                 is_convert: true,
             };
             HR => {
-                stamina: 2.2682938123290377,
-                rhythm: 0.8719256263669988,
-                color: 0.8629554209868424,
-                reading: 1.4197363916621928,
+                stamina: 2.3106156684479586,
+                rhythm: 0.640061492397074,
+                color: 0.8790564547089896,
+                reading: 1.4462258521404312,
                 great_hit_window: 19.5,
                 ok_hit_window: 49.5,
-                mono_stamina_factor: 0.0014311041774359666,
-                mechanical_difficulty: 3.13124923331588,
-                consistency_factor: 0.6679579465054277,
-                stars: 5.422911251345071,
+                mono_stamina_factor: 0.0014311041774359668,
+                mechanical_difficulty: 3.1896721231569485,
+                consistency_factor: 0.679047690894666,
+                stars: 5.275959467694453,
                 max_combo: 908,
                 is_convert: true,
             };
             DT => {
-                stamina: 3.210799549552373,
-                rhythm: 1.2585331678081546,
-                color: 1.0837796585509605,
-                reading: 1.7833409886818568,
+                stamina: 3.252902032191341,
+                rhythm: 0.9584853559461861,
+                color: 1.0979910141819806,
+                reading: 1.8067255325802154,
                 great_hit_window: 15.0,
                 ok_hit_window: 37.666666666666664,
                 mono_stamina_factor: 0.0014418086037955797,
-                mechanical_difficulty: 4.294579208103333,
-                consistency_factor: 0.6621583643602745,
-                stars: 7.336453364593345,
+                mechanical_difficulty: 4.350893046373321,
+                consistency_factor: 0.6748291725050156,
+                stars: 7.116103934899722,
                 max_combo: 908,
                 is_convert: true,
             };
@@ -445,7 +277,7 @@ fn basic_catch() {
     test_cases! {
         Catch: CATCH {
             NM => {
-                stars: 3.250266313373984,
+                stars: 3.2340182503279706,
                 preempt: 750.0,
                 n_fruits: 728,
                 n_droplets: 2,
@@ -453,7 +285,7 @@ fn basic_catch() {
                 is_convert: false,
             };
             HR => {
-                stars: 4.313360856186517,
+                stars: 4.308291009137178,
                 preempt: 450.0,
                 n_fruits: 728,
                 n_droplets: 2,
@@ -461,7 +293,7 @@ fn basic_catch() {
                 is_convert: false,
             };
             EZ => {
-                stars: 4.06522224010957,
+                stars: 4.059198145823293,
                 preempt: 1320.0,
                 n_fruits: 728,
                 n_droplets: 2,
@@ -469,7 +301,7 @@ fn basic_catch() {
                 is_convert: false,
             };
             DT => {
-                stars: 4.635262826575386,
+                stars: 4.6192881825873275,
                 preempt: 500.0,
                 n_fruits: 728,
                 n_droplets: 2,
@@ -485,7 +317,7 @@ fn convert_catch() {
     test_cases! {
         Catch: OSU {
             NM => {
-                stars: 4.528720977989276,
+                stars: 4.526991300645072,
                 preempt: 554.9999713897705,
                 n_fruits: 908,
                 n_droplets: 0,
@@ -493,7 +325,7 @@ fn convert_catch() {
                 is_convert: true,
             };
             HR => {
-                stars: 5.076698043567007,
+                stars: 5.0738627744810545,
                 preempt: 450.0,
                 n_fruits: 908,
                 n_droplets: 0,
@@ -501,7 +333,7 @@ fn convert_catch() {
                 is_convert: true,
             };
             EZ => {
-                stars: 3.593264064535228,
+                stars: 3.590187752268528,
                 preempt: 1241.9999885559082,
                 n_fruits: 908,
                 n_droplets: 0,
@@ -509,7 +341,7 @@ fn convert_catch() {
                 is_convert: true,
             };
             DT => {
-                stars: 6.15540143757313,
+                stars: 6.151552522578919,
                 preempt: 369.9999809265137,
                 n_fruits: 908,
                 n_droplets: 0,
@@ -571,83 +403,6 @@ where
 {
     if panic::catch_unwind(|| actual.assert_eq(expected)).is_err() {
         panic!("Mods: {mods}");
-    }
-}
-
-impl AssertEq for OsuDifficultyAttributes {
-    fn assert_eq(&self, expected: &Self) {
-        let Self {
-            aim,
-            aim_difficult_slider_count,
-            speed,
-            flashlight,
-            slider_factor,
-            aim_top_weighted_slider_factor,
-            speed_top_weighted_slider_factor,
-            speed_note_count,
-            aim_difficult_strain_count,
-            speed_difficult_strain_count,
-            nested_score_per_object,
-            legacy_score_base_multiplier,
-            maximum_legacy_combo_score,
-            ar,
-            great_hit_window,
-            ok_hit_window,
-            meh_hit_window,
-            hp,
-            n_circles,
-            n_sliders,
-            n_large_ticks,
-            n_spinners,
-            stars,
-            max_combo,
-        } = self;
-
-        assert_eq_float(*aim, expected.aim);
-        assert_eq_float(
-            *aim_difficult_slider_count,
-            expected.aim_difficult_slider_count,
-        );
-        assert_eq_float(*speed, expected.speed);
-        assert_eq_float(*flashlight, expected.flashlight);
-        assert_eq_float(*slider_factor, expected.slider_factor);
-        assert_eq_float(
-            *aim_top_weighted_slider_factor,
-            expected.aim_top_weighted_slider_factor,
-        );
-        assert_eq_float(
-            *speed_top_weighted_slider_factor,
-            expected.speed_top_weighted_slider_factor,
-        );
-        assert_eq_float(*speed_note_count, expected.speed_note_count);
-        assert_eq_float(
-            *aim_difficult_strain_count,
-            expected.aim_difficult_strain_count,
-        );
-        assert_eq_float(
-            *speed_difficult_strain_count,
-            expected.speed_difficult_strain_count,
-        );
-        assert_eq_float(*nested_score_per_object, expected.nested_score_per_object);
-        assert_eq_float(
-            *legacy_score_base_multiplier,
-            expected.legacy_score_base_multiplier,
-        );
-        assert_eq_float(
-            *maximum_legacy_combo_score,
-            expected.maximum_legacy_combo_score,
-        );
-        assert_eq_float(*ar, expected.ar);
-        assert_eq_float(*great_hit_window, expected.great_hit_window);
-        assert_eq_float(*ok_hit_window, expected.ok_hit_window);
-        assert_eq_float(*meh_hit_window, expected.meh_hit_window);
-        assert_eq_float(*hp, expected.hp);
-        assert_eq!(*n_circles, expected.n_circles);
-        assert_eq!(*n_sliders, expected.n_sliders);
-        assert_eq!(*n_large_ticks, expected.n_large_ticks);
-        assert_eq!(*n_spinners, expected.n_spinners);
-        assert_eq_float(*stars, expected.stars);
-        assert_eq!(*max_combo, expected.max_combo);
     }
 }
 
@@ -718,5 +473,158 @@ impl AssertEq for ManiaDifficultyAttributes {
         assert_eq!(*n_hold_notes, expected.n_hold_notes);
         assert_eq!(*max_combo, expected.max_combo);
         assert_eq!(*is_convert, expected.is_convert);
+    }
+}
+
+/// Bit-exact difficulty-attribute parity across 18 diverse osu!standard maps
+/// (low OD<5, rate-change, spinner-heavy) x 7 mod combos, against C# refs.
+/// Regenerate refs: `python scripts/gen_ext_refs.py scripts/manifest_osu.txt tests/data/ext_refs_osu.rs`.
+///
+/// Windows-only: C# `Math.Pow` and Rust `f64::powf` both delegate to the
+/// platform libm (CRT on Windows, glibc on Linux) and differ by up to 1 ULP
+/// per call, which compounds through the powf-based strain decay into 1-4 ULP
+/// diffs against refs baked on a different platform. See AGENTS.md.
+#[test]
+#[cfg(windows)]
+fn ext_osu() {
+    for ext in EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = Difficulty::new()
+            .mods(ext.mods)
+            .calculate_for_mode::<Osu>(&map)
+            .unwrap();
+        for &(fname, fstr) in ext.difficulty {
+            let rv = attr_val(&attrs, fname);
+            let cv: f64 = fstr.parse().unwrap();
+            assert_eq!(
+                rv.to_bits(),
+                cv.to_bits(),
+                "{}/{}: rs={rv} cs={fstr}",
+                ext.path,
+                fname
+            );
+        }
+    }
+}
+
+/// Bit-exact difficulty-attribute parity (star rating + max combo) across 14
+/// diverse mania maps (2K-18K columns, hold-heavy, rate-change) x 7 mod combos,
+/// against C# refs.
+/// Regenerate refs: `python scripts/gen_ext_refs.py mania scripts/manifest_mania.txt tests/data/ext_refs_mania.rs`.
+#[test]
+fn ext_mania() {
+    for ext in MANIA_EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = Difficulty::new()
+            .mods(ext.mods)
+            .calculate_for_mode::<Mania>(&map)
+            .unwrap();
+        for &(fname, fstr) in ext.difficulty {
+            let rv = match fname {
+                "star_rating" => attrs.stars,
+                "max_combo" => attrs.max_combo as f64,
+                _ => panic!("unknown difficulty field {fname}"),
+            };
+            let cv: f64 = fstr.parse().unwrap();
+            assert_eq!(
+                rv.to_bits(),
+                cv.to_bits(),
+                "{}/{}: rs={rv} cs={fstr}",
+                ext.path,
+                fname
+            );
+        }
+    }
+}
+
+/// Bit-exact difficulty-attribute parity (star rating + max combo) across 13
+/// diverse catch maps (CS 2.0-9.9, rate-change) x 7 mod combos, against C# refs.
+/// Regenerate refs: `python scripts/gen_ext_refs.py catch scripts/manifest_catch.txt tests/data/ext_refs_catch.rs`.
+#[test]
+fn ext_catch() {
+    for ext in CATCH_EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = Difficulty::new()
+            .mods(ext.mods)
+            .calculate_for_mode::<Catch>(&map)
+            .unwrap();
+        for &(fname, fstr) in ext.difficulty {
+            let rv = match fname {
+                "star_rating" => attrs.stars,
+                "max_combo" => attrs.max_combo() as f64,
+                _ => panic!("unknown difficulty field {fname}"),
+            };
+            let cv: f64 = fstr.parse().unwrap();
+            assert_eq!(
+                rv.to_bits(),
+                cv.to_bits(),
+                "{}/{}: rs={rv} cs={fstr}",
+                ext.path,
+                fname
+            );
+        }
+    }
+}
+
+/// Bit-exact difficulty-attribute parity (all skills + star rating + max combo)
+/// across 2 maps (1 native taiko, 1 osu!standard convert) x 7 mod combos,
+/// against C# refs. Regenerate refs:
+/// `python scripts/gen_ext_refs.py taiko scripts/manifest_taiko.txt tests/data/ext_refs_taiko.rs`.
+///
+/// Windows-only for the same libm `powf` reason as `ext_osu`. See AGENTS.md.
+#[test]
+#[cfg(windows)]
+fn ext_taiko() {
+    for ext in TAIKO_EXT_REFS {
+        let map = Beatmap::from_path(ext.path).unwrap();
+        let attrs = Difficulty::new()
+            .mods(ext.mods)
+            .calculate_for_mode::<Taiko>(&map)
+            .unwrap();
+        for &(fname, fstr) in ext.difficulty {
+            let rv = match fname {
+                "star_rating" => attrs.stars,
+                "max_combo" => attrs.max_combo as f64,
+                "rhythm_difficulty" => attrs.rhythm,
+                "reading_difficulty" => attrs.reading,
+                "colour_difficulty" => attrs.color,
+                "stamina_difficulty" => attrs.stamina,
+                "mechanical_difficulty" => attrs.mechanical_difficulty,
+                "mono_stamina_factor" => attrs.mono_stamina_factor,
+                "consistency_factor" => attrs.consistency_factor,
+                _ => panic!("unknown difficulty field {fname}"),
+            };
+            let cv: f64 = fstr.parse().unwrap();
+            assert_eq!(
+                rv.to_bits(),
+                cv.to_bits(),
+                "{}/{}: rs={rv} cs={fstr}",
+                ext.path,
+                fname
+            );
+        }
+    }
+}
+
+fn attr_val(attrs: &OsuDifficultyAttributes, fname: &str) -> f64 {
+    match fname {
+        "star_rating" => attrs.stars,
+        "max_combo" => attrs.max_combo as f64,
+        "aim_difficulty" => attrs.aim,
+        "aim_difficult_slider_count" => attrs.aim_difficult_slider_count,
+        "speed_difficulty" => attrs.speed,
+        "speed_note_count" => attrs.speed_note_count,
+        "reading_difficulty" => attrs.reading,
+        "slider_factor" => attrs.slider_factor,
+        "aim_top_weighted_slider_factor" => attrs.aim_top_weighted_slider_factor,
+        "speed_top_weighted_slider_factor" => attrs.speed_top_weighted_slider_factor,
+        "aim_difficult_strain_count" => attrs.aim_difficult_strain_count,
+        "speed_difficult_strain_count" => attrs.speed_difficult_strain_count,
+        "flashlight_difficulty" => attrs.flashlight,
+        "reading_difficult_note_count" => attrs.reading_difficult_note_count,
+        "nested_score_per_object" => attrs.nested_score_per_object,
+        "legacy_score_base_multiplier" => attrs.legacy_score_base_multiplier,
+        "maximum_legacy_combo_score" => attrs.maximum_legacy_combo_score,
+        _ => panic!("unknown difficulty field {fname}"),
     }
 }

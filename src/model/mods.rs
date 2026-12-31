@@ -59,17 +59,12 @@ impl GameMods {
         match self {
             Self::Lazer(mods) => mods
                 .iter()
-                .find_map(|m| {
-                    let default = match m.intermode() {
-                        GameModIntermode::DoubleTime | GameModIntermode::HalfTime => {
-                            return m.clock_rate();
-                        }
-                        GameModIntermode::Nightcore => 1.5,
-                        GameModIntermode::Daycore => 0.75,
-                        _ => return None,
-                    };
-
-                    Some(default * (m.clock_rate()? / default))
+                .find_map(|m| match m.intermode() {
+                    GameModIntermode::DoubleTime
+                    | GameModIntermode::HalfTime
+                    | GameModIntermode::Nightcore
+                    | GameModIntermode::Daycore => m.clock_rate(),
+                    _ => None,
                 })
                 .unwrap_or(1.0),
             Self::Intermode(mods) => mods.legacy_clock_rate(),
@@ -139,6 +134,14 @@ impl GameMods {
                     Reflection::None
                 }
             }
+        }
+    }
+
+    pub(crate) fn mania_dual_stages(&self) -> bool {
+        match self {
+            Self::Lazer(mods) => mods.contains_intermode(GameModIntermode::DualStages),
+            Self::Intermode(mods) => mods.contains(GameModIntermode::DualStages),
+            Self::Legacy(mods) => mods.contains(GameModsLegacy::KeyCoop),
         }
     }
 
@@ -248,23 +251,25 @@ impl GameMods {
     pub(crate) fn attraction_strength(&self) -> Option<f64> {
         let Self::Lazer(mods) = self else { return None };
 
-        mods.iter()
-            .find_map(|m| match m {
-                GameMod::MagnetisedOsu(mg) => Some(mg.attraction_strength),
-                _ => None,
-            })
-            .flatten()
+        // Magnetised is always applied when present; osu! defaults the
+        // attraction strength to 0.5 when the setting was not changed.
+        mods.iter().find_map(|m| match m {
+            GameMod::MagnetisedOsu(mg) => {
+                Some(f64::from(mg.attraction_strength.unwrap_or(0.5) as f32))
+            }
+            _ => None,
+        })
     }
 
     pub(crate) fn deflate_start_scale(&self) -> Option<f64> {
         let Self::Lazer(mods) = self else { return None };
 
-        mods.iter()
-            .find_map(|m| match m {
-                GameMod::DeflateOsu(df) => Some(df.start_scale),
-                _ => None,
-            })
-            .flatten()
+        // Deflate is always applied when present; osu! defaults the start
+        // scale to 2 when the setting was not changed.
+        mods.iter().find_map(|m| match m {
+            GameMod::DeflateOsu(df) => Some(df.start_scale.unwrap_or(2.0)),
+            _ => None,
+        })
     }
 
     pub(crate) fn hd_only_fade_approach_circles(&self) -> Option<bool> {
@@ -276,6 +281,16 @@ impl GameMods {
                 _ => None,
             })
             .flatten()
+    }
+
+    /// Whether Hidden is active and configured to fade the whole object
+    /// (not just the approach circle).
+    ///
+    /// `OnlyFadeApproachCircles` is a lazer-only setting that defaults to
+    /// `false`, so legacy/intermode mods (which cannot carry that setting)
+    /// are treated the same as an explicit `false`.
+    pub(crate) fn hd_full_fade(&self) -> bool {
+        self.hd() && self.hd_only_fade_approach_circles() != Some(true)
     }
 }
 

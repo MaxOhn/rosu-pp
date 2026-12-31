@@ -21,7 +21,7 @@ use crate::{
 };
 
 use self::{
-    pattern::Pattern,
+    pattern::{Pattern, column_to_pos},
     pattern_generator::{
         end_time_object::EndTimeObjectPatternGenerator, hit_object::HitObjectPatternGenerator,
         path_object::PathObjectPatternGenerator,
@@ -66,7 +66,13 @@ pub fn convert(map: &mut Beatmap, mods: &GameMods) {
 
     let mut random = OsuRandom::new(seed);
 
-    map.cs = target_columns(map, mods);
+    let columns = target_columns(map, mods);
+
+    map.cs = if mods.mania_dual_stages() {
+        columns * 2.0
+    } else {
+        columns
+    };
 
     let mut prev_note_times = LimitedQueue::<f64, MAX_NOTES_FOR_DENSITY>::new();
     let mut density = f64::from(i32::MAX);
@@ -335,12 +341,11 @@ fn apply_random_to_beatmap(map: &mut Beatmap, seed: i32) {
     let mut shuffled_columns: Vec<_> = (0..available_columns).collect();
 
     shuffled_columns.sort_by_cached_key(|_| rng.next());
-    let divisor = 512.0 / total_columns;
 
     for h in map.hit_objects.iter_mut() {
         let old_column = ManiaObject::column(h.pos.x, total_columns);
         let new_column = shuffled_columns[old_column];
-        h.pos.x = f32::ceil(f32::from(new_column) * divisor);
+        h.pos.x = column_to_pos(new_column, total_columns as i32);
     }
 }
 

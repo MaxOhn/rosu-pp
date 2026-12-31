@@ -6,6 +6,7 @@ on:
       - main
       - next
   pull_request:
+  workflow_dispatch:
 
 jobs:
   clippy:
@@ -14,18 +15,57 @@ jobs:
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install stable toolchain
         uses: dtolnay/rust-toolchain@stable
+        with:
+          components: rustfmt
 
       - name: Cache dependencies
         uses: Swatinem/rust-cache@v2
 
+      - name: Check formatting
+        run: cargo fmt --check
+
       - name: Run clippy
         run: cargo clippy --all-targets
 
+  readme:
+    name: README
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v7
+
+      - name: Install cargo-rdme
+        run: cargo install cargo-rdme --version 2.2.3 --locked
+
+      # cargo-rdme resolves intra-doc links with a date-pinned nightly
+      # toolchain; this command installs exactly the one it needs.
+      - name: Install toolchain for intra-doc links
+        run: cargo rdme install-rust-toolchain-for-intralinks
+
       - name: Check if README is up to date
-        run: |
-          cargo install cargo-rdme
-          cargo rdme --check --no-fail-on-warnings
+        run: cargo rdme --check --no-fail-on-warnings
+
+  msrv:
+    name: MSRV
+    runs-on: ubuntu-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v7
+
+      # Keep in sync with `rust-version` in Cargo.toml.
+      - name: Install MSRV toolchain
+        uses: dtolnay/rust-toolchain@master
+        with:
+          toolchain: '1.90'
+
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Check with MSRV
+        run: cargo check --all-targets

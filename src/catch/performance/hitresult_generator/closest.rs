@@ -14,6 +14,8 @@ impl HitResultGenerator<Catch> for Closest {
 
 #[cfg(test)]
 mod tests {
+    use std::cmp;
+
     use crate::{
         Difficulty,
         any::HitResultGenerator,
@@ -58,11 +60,12 @@ mod tests {
         ];
 
         for (d_fruits, d_droplets, d_tiny_droplets, d_tiny_droplet_misses) in variations {
-            let new_fruits = (result.fruits as i32 + d_fruits).max(0) as u32;
-            let new_droplets = (result.droplets as i32 + d_droplets).max(0) as u32;
-            let new_tiny_droplets = (result.tiny_droplets as i32 + d_tiny_droplets).max(0) as u32;
+            let new_fruits = cmp::max(result.fruits as i32 + d_fruits, 0) as u32;
+            let new_droplets = cmp::max(result.droplets as i32 + d_droplets, 0) as u32;
+            let new_tiny_droplets =
+                cmp::max(result.tiny_droplets as i32 + d_tiny_droplets, 0) as u32;
             let new_tiny_droplet_misses =
-                (result.tiny_droplet_misses as i32 + d_tiny_droplet_misses).max(0) as u32;
+                cmp::max(result.tiny_droplet_misses as i32 + d_tiny_droplet_misses, 0) as u32;
 
             // Skip if exceeds limits
             if new_fruits > n_fruits
@@ -83,28 +86,28 @@ mod tests {
             }
 
             // Skip if this violates user constraints
-            if let Some(n) = inspect.fruits {
-                if new_fruits != n {
-                    continue;
-                }
+            if let Some(n) = inspect.fruits
+                && new_fruits != n
+            {
+                continue;
             }
 
-            if let Some(n) = inspect.droplets {
-                if new_droplets != n {
-                    continue;
-                }
+            if let Some(n) = inspect.droplets
+                && new_droplets != n
+            {
+                continue;
             }
 
-            if let Some(n) = inspect.tiny_droplets {
-                if new_tiny_droplets != n {
-                    continue;
-                }
+            if let Some(n) = inspect.tiny_droplets
+                && new_tiny_droplets != n
+            {
+                continue;
             }
 
-            if let Some(n) = inspect.tiny_droplet_misses {
-                if new_tiny_droplet_misses != n {
-                    continue;
-                }
+            if let Some(n) = inspect.tiny_droplet_misses
+                && new_tiny_droplet_misses != n
+            {
+                continue;
             }
 
             let neighbor = CatchHitResults {
@@ -581,7 +584,7 @@ mod tests {
         const N_FRUITS: u32 = 33;
         const N_DROPLETS: u32 = 17;
         const N_TINY_DROPLETS: u32 = 66;
-        const ACC: f64 = 0.7241379; // Odd accuracy that requires careful rounding
+        const ACC: f64 = 0.724_137_9; // Odd accuracy that requires careful rounding
 
         let inspect = InspectCatchPerformance {
             attrs: &CatchDifficultyAttributes {

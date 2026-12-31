@@ -4,7 +4,7 @@ use rosu_map::section::general::GameMode;
 
 use crate::{
     Beatmap, Difficulty,
-    any::{CalculateError, difficulty::skills::StrainSkill},
+    any::CalculateError,
     model::mode::ConvertError,
     osu::{
         convert::convert_objects,
@@ -58,7 +58,7 @@ pub struct OsuGradualDifficulty {
     pub(crate) idx: usize,
     pub(crate) difficulty: Difficulty,
     attrs: OsuDifficultyAttributes,
-    skills: OsuSkills,
+    skills: Box<OsuSkills>,
     // Lifetimes actually depend on `osu_objects` so this type is
     // self-referential. This field must be treated with great caution, moving
     // `osu_objects` will immediately invalidate `diff_objects`.
@@ -137,6 +137,8 @@ fn new(difficulty: Difficulty, map: &Beatmap) -> OsuGradualDifficulty {
         OsuGradualDifficulty::increment_combo(h, &mut attrs);
     }
 
+    let total_hit_objects = osu_objects.len();
+
     let mut osu_objects = OsuObjects::new(osu_objects);
 
     let diff_objects = DifficultyValues::create_difficulty_objects(
@@ -146,8 +148,16 @@ fn new(difficulty: Difficulty, map: &Beatmap) -> OsuGradualDifficulty {
     );
 
     let great_hit_window = map_attrs.hit_windows().od_great.unwrap_or(0.0);
+    let clock_rate = difficulty.get_clock_rate();
 
-    let skills = OsuSkills::new(mods, &scaling_factor, great_hit_window, time_preempt);
+    let skills = OsuSkills::new(
+        mods,
+        &scaling_factor,
+        great_hit_window,
+        time_preempt,
+        clock_rate,
+        total_hit_objects,
+    );
     let diff_objects = extend_lifetime(diff_objects.into_boxed_slice());
 
     let score_simulator = GradualLegacyScoreSimulator::new(map, map_attrs);
@@ -157,7 +167,7 @@ fn new(difficulty: Difficulty, map: &Beatmap) -> OsuGradualDifficulty {
         idx: 0,
         difficulty,
         attrs,
-        skills,
+        skills: Box::new(skills),
         diff_objects,
         osu_objects,
         score_simulator: Box::new(score_simulator),
@@ -199,12 +209,7 @@ impl Iterator for OsuGradualDifficulty {
         // yet and just skip processing.
         if self.idx > 0 {
             let curr = self.diff_objects.get(self.idx - 1)?;
-
-            self.skills.aim.process(curr, &self.diff_objects);
-            self.skills.aim_no_sliders.process(curr, &self.diff_objects);
-            self.skills.speed.process(curr, &self.diff_objects);
-            self.skills.flashlight.process(curr, &self.diff_objects);
-
+            self.skills.process(curr, &self.diff_objects);
             Self::increment_combo(curr.base, &mut self.attrs);
         } else if self.osu_objects.is_empty() {
             return None;
@@ -329,8 +334,8 @@ mod tests {
         for i in 1.. {
             let Some(next_gradual) = gradual.next() else {
                 assert_eq!(i, hit_objects_len + 1);
-                assert!(gradual_2nd.last().is_some() || hit_objects_len % 2 == 0);
-                assert!(gradual_3rd.last().is_some() || hit_objects_len % 3 == 0);
+                assert!(gradual_2nd.last().is_some() || hit_objects_len.is_multiple_of(2));
+                assert!(gradual_3rd.last().is_some() || hit_objects_len.is_multiple_of(3));
                 break;
             };
 

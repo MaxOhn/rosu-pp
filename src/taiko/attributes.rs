@@ -105,6 +105,8 @@ impl From<TaikoPerformanceAttributes> for TaikoDifficultyAttributes {
 
 #[cfg(test)]
 pub(super) mod tests {
+    #![expect(clippy::float_cmp, reason = "we're just testing here")]
+
     use super::TaikoDifficultyAttributes;
 
     /// Asserts equality for two [`TaikoDifficultyAttributes`] instances.

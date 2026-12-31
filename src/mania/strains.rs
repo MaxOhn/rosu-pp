@@ -1,6 +1,6 @@
 use crate::{
     Beatmap,
-    any::{Difficulty, difficulty::skills::StrainSkill},
+    any::{Difficulty, difficulty::skills::strain_skill::StrainSkill, strains::StrainSegment},
     mania::{convert::prepare_map, difficulty::DifficultyValues},
     model::mode::ConvertError,
 };
@@ -8,15 +8,12 @@ use crate::{
 /// The result of calculating the strains on a osu!mania map.
 ///
 /// Suitable to plot the difficulty of a map over time.
+///
+/// Every segment covers a time interval `[start, end)` in ms.
 #[derive(Clone, Debug, PartialEq)]
 pub struct ManiaStrains {
-    /// Strain peaks of the strain skill.
-    pub strains: Vec<f64>,
-}
-
-impl ManiaStrains {
-    /// Time between two strains in ms.
-    pub const SECTION_LEN: f64 = 400.0;
+    /// Strain segments of the strain skill.
+    pub strains: Vec<StrainSegment>,
 }
 
 pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<ManiaStrains, ConvertError> {
@@ -24,6 +21,6 @@ pub fn strains(difficulty: &Difficulty, map: &Beatmap) -> Result<ManiaStrains, C
     let values = DifficultyValues::calculate(difficulty, &map);
 
     Ok(ManiaStrains {
-        strains: values.strain.into_current_strain_peaks(),
+        strains: values.strain.into_strain_segments(),
     })
 }

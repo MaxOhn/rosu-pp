@@ -86,6 +86,29 @@ impl BeatmapAttributes {
         }
     }
 
+    /// C# `OsuHitObject.TimePreempt`: the approach time in milliseconds
+    /// derived from AR, truncated towards zero. The clock rate is *not*
+    /// involved; `OsuDifficultyHitObject.Preempt` divides by it later.
+    pub(crate) fn time_preempt(&self) -> f64 {
+        let (ar, apply_clock_rate) = match self.difficulty.ar {
+            BeatmapAttribute::Fixed(fixed) => (f64::from(fixed), true),
+            BeatmapAttribute::None => (f64::from(BeatmapAttribute::DEFAULT), false),
+            BeatmapAttribute::Value(value) | BeatmapAttribute::Given(value) => {
+                (f64::from(value), false)
+            }
+        };
+
+        let range = hit_windows::AR.difficulty_range(ar);
+
+        let range = if apply_clock_rate {
+            range * self.clock_rate
+        } else {
+            range
+        };
+
+        f64::from(range.trunc() as f32)
+    }
+
     /// The overall difficulty.
     pub fn od(&self) -> f32 {
         match self.difficulty.od {
@@ -327,11 +350,11 @@ impl BeatmapAttributes {
 
 #[cfg(test)]
 mod tests {
-    #![expect(clippy::float_cmp, reason = "we're just testing here")]
-
     use rosu_mods::{
         GameMod, GameMods,
-        generated_mods::{DifficultyAdjustOsu, DoubleTimeCatch, DoubleTimeOsu, HiddenOsu},
+        generated_mods::{
+            DifficultyAdjustOsu, DoubleTimeCatch, DoubleTimeOsu, HardRockOsu, HiddenOsu,
+        },
     };
 
     use crate::Difficulty;
@@ -432,7 +455,7 @@ mod tests {
     #[test]
     fn set_od_before_applying_hr() {
         let mut hr = GameMods::new();
-        hr.insert(GameMod::HardRockOsu(Default::default()));
+        hr.insert(GameMod::HardRockOsu(HardRockOsu::default()));
 
         let attrs = BeatmapAttributes::builder()
             .ar(5.0, false)
@@ -443,7 +466,7 @@ mod tests {
         assert_eq!(attrs.od, 7.0);
 
         let mut hrda = GameMods::new();
-        hrda.insert(GameMod::HardRockOsu(Default::default()));
+        hrda.insert(GameMod::HardRockOsu(HardRockOsu::default()));
         hrda.insert(GameMod::DifficultyAdjustOsu(DifficultyAdjustOsu {
             overall_difficulty: Some(7.0),
             ..Default::default()
@@ -455,7 +478,7 @@ mod tests {
             .build()
             .apply_clock_rate();
 
-        assert_eq!(attrs.od, 9.800000190734863);
+        assert_eq!(attrs.od, 9.800_000_190_734_863);
     }
 
     #[test]

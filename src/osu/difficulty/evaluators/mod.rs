@@ -1,9 +1,11 @@
 pub use self::{
-    aim::AimEvaluator, flashlight::FlashlightEvaluator, rhythm::RhythmEvaluator,
-    speed::SpeedEvaluator,
+    aim::{agility::AgilityEvaluator, flow_aim::FlowAimEvaluator, snap_aim::SnapAimEvaluator},
+    flashlight::FlashlightEvaluator,
+    reading::ReadingEvaluator,
+    speed::{SpeedEvaluator, rhythm::RhythmEvaluator},
 };
 
 mod aim;
 mod flashlight;
-mod rhythm;
+mod reading;
 mod speed;

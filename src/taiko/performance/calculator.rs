@@ -1,10 +1,7 @@
 use crate::{
     GameMods,
     taiko::{TaikoDifficultyAttributes, TaikoPerformanceAttributes, TaikoScoreState},
-    util::{
-        difficulty::{erf, erf_inv, logistic, reverse_lerp},
-        float_ext::FloatExt,
-    },
+    util::{difficulty as diff_utils, float_ext::FloatExt},
 };
 
 pub(super) struct TaikoPerformanceCalculator<'mods> {
@@ -85,21 +82,21 @@ impl TaikoPerformanceCalculator<'_> {
         let rhythm_maximum_unstable_rate = self.compute_deviation_upper_bound(0.8) * 10.0;
 
         // * The fraction of star rating made up by rhythm difficulty, normalised to represent rhythm's perceived contribution to star rating.
-        let rhythm_factor = reverse_lerp(attrs.rhythm / attrs.stars, 0.15, 0.4);
+        let rhythm_factor = diff_utils::reverse_lerp(attrs.rhythm / attrs.stars, 0.15, 0.4);
 
         // * A penalty removing improperly played rhythm difficulty from star rating based on estimated unstable rate.
         let rhythm_penalty = 1.0
-            - logistic(
+            - diff_utils::logistic(
                 estimated_unstable_rate,
                 (rhythm_expected_unstable_rate + rhythm_maximum_unstable_rate) / 2.0,
                 10.0 / (rhythm_maximum_unstable_rate - rhythm_expected_unstable_rate),
-                Some(0.25 * f64::powf(rhythm_factor, 3.0)),
+                Some(0.25 * diff_utils::pow(rhythm_factor, 3)),
             );
 
         let base_difficulty = 5.0 * f64::max(1.0, attrs.stars * rhythm_penalty / 0.11) - 4.0;
 
         let mut difficulty_value = f64::min(
-            f64::powf(base_difficulty, 3.0) / 69052.51,
+            diff_utils::pow(base_difficulty, 3) / 69052.51,
             f64::powf(base_difficulty, 2.25) / 1250.0,
         );
 
@@ -111,7 +108,7 @@ impl TaikoPerformanceCalculator<'_> {
 
         // * Scales miss penalty by the total difficult hits of a map, making misses more punishing on maps with less total difficulty.
         let miss_penalty = 0.97 + 0.03 * total_difficult_hits / (total_difficult_hits + 1500.0);
-        difficulty_value *= f64::powf(miss_penalty, f64::from(self.state.hitresults.misses));
+        difficulty_value *= diff_utils::pow(miss_penalty, self.state.hitresults.misses as i32);
 
         if self.mods.hd() {
             let mut hidden_bonus = if self.attrs.is_convert { 0.025 } else { 0.1 };
@@ -145,8 +142,10 @@ impl TaikoPerformanceCalculator<'_> {
             f64::from(500) - f64::from(100) * (self.attrs.mono_stamina_factor * f64::from(3));
 
         difficulty_value
-            * (erf(mono_acc_scaling_shift / (f64::sqrt(2.0) * estimated_unstable_rate)))
-                .powf(mono_acc_scaling_exponent)
+            * (diff_utils::erf(
+                mono_acc_scaling_shift / (diff_utils::SQRT2 * estimated_unstable_rate),
+            ))
+            .powf(mono_acc_scaling_exponent)
     }
 
     fn compute_accuracy_value(
@@ -166,7 +165,7 @@ impl TaikoPerformanceCalculator<'_> {
 
         // * Scales up the bonus for lower unstable rate as star rating increases.
         accuracy_value *= 1.0
-            + f64::powf(50.0 / estimated_unstable_rate, 2.0) * f64::powf(self.attrs.stars, 2.8)
+            + diff_utils::pow(50.0 / estimated_unstable_rate, 2) * f64::powf(self.attrs.stars, 2.8)
                 / 600.0;
 
         if self.mods.hd() && !self.attrs.is_convert {
@@ -204,7 +203,7 @@ impl TaikoPerformanceCalculator<'_> {
             - Z / (n + Z * Z) * f64::sqrt(n * p * (1.0 - p) + Z * Z / 4.0);
 
         // * We can be 99% confident that the deviation is not higher than:
-        self.attrs.great_hit_window / (f64::sqrt(2.0) * erf_inv(p_lower_bound))
+        self.attrs.great_hit_window / (diff_utils::SQRT2 * diff_utils::erf_inv(p_lower_bound))
     }
 
     const fn total_hits(&self) -> f64 {

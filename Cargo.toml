@@ -9,6 +9,8 @@ repository = "https://github.com/MaxOhn/rosu-pp"
 documentation = "https://docs.rs/rosu-pp/"
 description = "Difficulty and performance calculation for osu!"
 keywords = ["osu", "pp", "stars", "performance", "difficulty"]
+rust-version = "1.90"
+exclude = ["resources"]
 
 [features]
 default = []
@@ -16,7 +18,6 @@ sync = []
 tracing = ["rosu-map/tracing"]
 
 [dependencies]
-divan = "0.1.21"
 rosu-map = { version = "0.2.1" }
 rosu-mods = { version = "0.4.0" }
 

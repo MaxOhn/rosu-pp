@@ -10,7 +10,7 @@ pub use self::{
         into::{IntoModePerformance, IntoPerformance},
     },
     score_state::ScoreState,
-    strains::Strains,
+    strains::{StrainSegment, Strains},
 };
 
 /// Hitresult generators that implement [`HitResultGenerator`].
@@ -24,4 +24,4 @@ pub(crate) mod difficulty;
 pub(crate) mod hit_result;
 mod performance;
 mod score_state;
-mod strains;
+pub mod strains;

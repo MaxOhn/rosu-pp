@@ -602,11 +602,11 @@ mod tests {
         ];
 
         for (d320, d300, d200, d100, d50) in variations {
-            let new320 = (result.n320 as i32 + d320).max(0) as u32;
-            let new300 = (result.n300 as i32 + d300).max(0) as u32;
-            let new200 = (result.n200 as i32 + d200).max(0) as u32;
-            let new100 = (result.n100 as i32 + d100).max(0) as u32;
-            let new50 = (result.n50 as i32 + d50).max(0) as u32;
+            let new320 = cmp::max(result.n320 as i32 + d320, 0) as u32;
+            let new300 = cmp::max(result.n300 as i32 + d300, 0) as u32;
+            let new200 = cmp::max(result.n200 as i32 + d200, 0) as u32;
+            let new100 = cmp::max(result.n100 as i32 + d100, 0) as u32;
+            let new50 = cmp::max(result.n50 as i32 + d50, 0) as u32;
 
             // Skip if total doesn't match
             if new320 + new300 + new200 + new100 + new50 != total {
@@ -614,30 +614,34 @@ mod tests {
             }
 
             // Skip if this violates user constraints
-            if let Some(n) = inspect.n320 {
-                if new320 != n {
-                    continue;
-                }
+            if let Some(n) = inspect.n320
+                && new320 != n
+            {
+                continue;
             }
-            if let Some(n) = inspect.n300 {
-                if new300 != n {
-                    continue;
-                }
+
+            if let Some(n) = inspect.n300
+                && new300 != n
+            {
+                continue;
             }
-            if let Some(n) = inspect.n200 {
-                if new200 != n {
-                    continue;
-                }
+
+            if let Some(n) = inspect.n200
+                && new200 != n
+            {
+                continue;
             }
-            if let Some(n) = inspect.n100 {
-                if new100 != n {
-                    continue;
-                }
+
+            if let Some(n) = inspect.n100
+                && new100 != n
+            {
+                continue;
             }
-            if let Some(n) = inspect.n50 {
-                if new50 != n {
-                    continue;
-                }
+
+            if let Some(n) = inspect.n50
+                && new50 != n
+            {
+                continue;
             }
 
             let neighbor = ManiaHitResults {

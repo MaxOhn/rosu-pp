@@ -153,10 +153,10 @@ mod tests {
             state.misses += 1;
 
             // Hold notes award two hitresults in lazer
-            if let Some(h) = cloned.hit_objects.get(i - 1) {
-                if !h.is_circle() {
-                    state.n320 += 1;
-                }
+            if let Some(h) = cloned.hit_objects.get(i - 1)
+                && !h.is_circle()
+            {
+                state.n320 += 1;
             }
 
             let Some(next_gradual) = gradual.next(state.clone()) else {

@@ -131,17 +131,25 @@ impl BeatmapState {
         first: bool,
         offset: Pos,
     ) -> Result<(), ParseBeatmapError> {
-        fn read_point(value: &str, start_pos: Pos) -> Result<PathControlPoint, ParseBeatmapError> {
+        fn read_point(
+            value: &str,
+            start_pos: Pos,
+            lazy: bool,
+        ) -> Result<PathControlPoint, ParseBeatmapError> {
             let mut v = value
                 .split(':')
-                .map(|s| s.parse_with_limits(f64::from(MAX_COORDINATE_VALUE)));
+                .map(|s| s.parse_with_limits(MAX_COORDINATE_VALUE as f32));
 
             let (x, y) = v
                 .next()
                 .zip(v.next())
                 .ok_or(ParseBeatmapError::InvalidHitObjectLine)?;
 
-            let pos = Pos::new(x? as i32 as f32, y? as i32 as f32);
+            let pos = if lazy {
+                Pos::new(x?, y?)
+            } else {
+                Pos::new(x? as i32 as f32, y? as i32 as f32)
+            };
 
             Ok(PathControlPoint::new(pos - start_pos))
         }
@@ -168,12 +176,14 @@ impl BeatmapState {
             self.vertices.push(PathControlPoint::default());
         }
 
+        let lazy = self.version >= FIRST_LAZER_VERSION;
+
         for &point in points.iter().skip(1) {
-            self.vertices.push(read_point(point, offset)?);
+            self.vertices.push(read_point(point, offset, lazy)?);
         }
 
         if let Some(end_point) = end_point {
-            self.vertices.push(read_point(end_point, offset)?);
+            self.vertices.push(read_point(end_point, offset, lazy)?);
         }
 
         if path_type == PathType::PERFECT_CURVE {
@@ -436,6 +446,8 @@ impl From<ParseDifficultyError> for ParseBeatmapError {
 
 const MAX_COORDINATE_VALUE: i32 = 131_072;
 
+const FIRST_LAZER_VERSION: i32 = 128;
+
 impl DecodeBeatmap for Beatmap {
     type Error = ParseBeatmapError;
     type State = BeatmapState;
@@ -606,9 +618,16 @@ impl DecodeBeatmap for Beatmap {
             return Err(ParseBeatmapError::InvalidHitObjectLine);
         };
 
-        let pos = Pos {
-            x: x.parse_with_limits(MAX_COORDINATE_VALUE as f32)? as i32 as f32,
-            y: y.parse_with_limits(MAX_COORDINATE_VALUE as f32)? as i32 as f32,
+        let pos = if state.version >= FIRST_LAZER_VERSION {
+            Pos {
+                x: x.parse_with_limits(MAX_COORDINATE_VALUE as f32)?,
+                y: y.parse_with_limits(MAX_COORDINATE_VALUE as f32)?,
+            }
+        } else {
+            Pos {
+                x: x.parse_with_limits(MAX_COORDINATE_VALUE as f32)? as i32 as f32,
+                y: y.parse_with_limits(MAX_COORDINATE_VALUE as f32)? as i32 as f32,
+            }
         };
 
         let start_time = f64::parse(start_time)?;
@@ -708,9 +727,9 @@ impl DecodeBeatmap for Beatmap {
             HitObjectKind::Spinner(Spinner { duration })
         } else if hit_object_type.has_flag(HitObjectType::HOLD) {
             let end_time = if let Some(s) = split.next().filter(|s| !s.is_empty()) {
-                let (end_time, bank_info) = s
-                    .split_once(':')
-                    .ok_or(ParseBeatmapError::InvalidHitObjectLine)?;
+                // The sample info is optional, e.g. some converters separate
+                // it from the end time with a comma instead of a colon.
+                let (end_time, bank_info) = s.split_once(':').unwrap_or((s, ""));
 
                 parse_custom_sound(Some(bank_info))?;
 

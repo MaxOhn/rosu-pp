@@ -6,6 +6,7 @@ on:
       - main
       - next
   pull_request:
+  workflow_dispatch:
 
 jobs:
   doc:
@@ -14,7 +15,7 @@ jobs:
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -34,7 +35,7 @@ jobs:
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -51,13 +52,37 @@ jobs:
           --no-default-features
           --no-fail-fast --failure-output=immediate-final
 
+  ext:
+    name: Ext tests (Windows)
+    runs-on: windows-latest
+
+    steps:
+      - name: Checkout project
+        uses: actions/checkout@v7
+
+      - name: Install stable toolchain
+        uses: dtolnay/rust-toolchain@stable
+
+      - name: Cache dependencies
+        uses: Swatinem/rust-cache@v2
+
+      - name: Install nextest
+        uses: taiki-e/install-action@nextest
+
+      - name: Run ext tests
+        run: >
+          cargo nextest run
+          --no-default-features
+          -E 'test(/ext_/)'
+          --no-fail-fast --failure-output=immediate-final
+
   sync:
     name: Test sync feature
     runs-on: ubuntu-latest
 
     steps:
       - name: Checkout project
-        uses: actions/checkout@v4
+        uses: actions/checkout@v7
 
       - name: Install stable toolchain
         uses: dtolnay/rust-toolchain@stable
@@ -71,7 +96,7 @@ jobs:
       - name: Run specific tests
         run: >
           cargo nextest run
-          --features sync
+          --all-features
           --filter-expr 'test(util::sync::tests::share_gradual_taiko)'
           --filter-expr 'test(taiko::difficulty::gradual::tests::next_and_nth)'
           --no-fail-fast --failure-output=immediate-final
